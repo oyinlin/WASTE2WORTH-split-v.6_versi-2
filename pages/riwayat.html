@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <script>(function(){try{var t=localStorage.getItem('w2w_tema');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <meta name="description" content="Waste2Worth: bank sampah digital Kota Medan. Ubah sampah jadi uang dengan penjemputan gratis ke rumah.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Transaksi - Waste2Worth</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/riwayat.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/nav.css">
+  <link rel="icon" type="image/svg+xml" href="../gambar/favicon.svg">
+  <meta name="theme-color" content="#2e7d32">
+  <link rel="stylesheet" href="../css/v4.css">
+  <link rel="stylesheet" href="../css/v5.css">
+  <link rel="stylesheet" href="../css/v6.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="stylesheet" href="../css/wasti.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../gambar/ikon/apple-touch-icon.png">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo">
+        <div class="nav-logo-icon">
+          <i class="fas fa-recycle"></i>
+        </div>
+        <div class="nav-logo-text">Waste<strong>2</strong>Worth</div>
+      </a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="../index.html" class="nav-link">Beranda</a></li>
+        <li><a href="layanan.html" class="nav-link">Layanan</a></li>
+        <li><a href="kalkulator.html" class="nav-link">Kalkulator</a></li>
+        <li><a href="edukasi.html" class="nav-link">Edukasi</a></li>
+        <li><a href="katalog.html" class="nav-link">Katalog</a></li>
+        <li><a href="berita.html" class="nav-link">Berita</a></li>
+        <li><a href="riwayat.html" class="nav-link active" aria-current="page">Riwayat</a></li>
+        <li><a href="form-penjemputan.html" class="nav-link">Ajukan Penjemputan</a></li>
+      </ul>
+      <div class="nav-actions" id="navActions">
+        <a href="login.html" class="btn btn-outline">Masuk</a>
+        <a href="register.html" class="btn btn-primary">Daftar</a>
+      </div>
+      <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <section class="riwayat-header">
+    <div class="container">
+      <div class="header-badge"><i class="fas fa-history"></i> Riwayat Transaksi</div>
+      <h1>Riwayat Setoran Sampahmu</h1>
+      <p>Pantau semua transaksi penyetoran sampah yang pernah kamu lakukan</p>
+    </div>
+  </section>
+
+  <!-- STATISTIK -->
+  <section class="riwayat-stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon icon-blue">
+            <i class="fas fa-receipt"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total Transaksi</span>
+            <h3 class="stat-value" id="statTotalTransaksi">0</h3>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon icon-green">
+            <i class="fas fa-weight-hanging"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total Berat</span>
+            <h3 class="stat-value" id="statTotalBerat">0 kg</h3>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon icon-orange">
+            <i class="fas fa-money-bill-wave"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total Pendapatan</span>
+            <h3 class="stat-value" id="statTotalPendapatan">Rp 0</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER & LIST -->
+  <section class="riwayat-section">
+    <div class="container">
+
+      <!-- Filter Status -->
+      <div class="filter-bar">
+        <div class="filter-label">
+          <i class="fas fa-filter"></i>
+          <span>Filter Status:</span>
+        </div>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="menunggu">Menunggu</button>
+          <button class="filter-btn" data-filter="diproses">Diproses</button>
+          <button class="filter-btn" data-filter="selesai">Selesai</button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state">
+        <i class="fas fa-inbox"></i>
+        <h3>Belum Ada Transaksi</h3>
+        <p>Kamu belum pernah melakukan penyetoran sampah. Yuk mulai sekarang!</p>
+        <div class="empty-actions">
+          <a href="kalkulator.html" class="btn btn-primary">
+            <i class="fas fa-calculator"></i> Hitung Sampah
+          </a>
+          <a href="form-penjemputan.html" class="btn btn-outline">
+            <i class="fas fa-truck"></i> Ajukan Penjemputan
+          </a>
+        </div>
+      </div>
+
+      <!-- List Transaksi -->
+      <div id="riwayatList" class="riwayat-list"></div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Waste2Worth. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/v4-effects.js"></script>
+  <script src="../js/pwa.js"></script>
+  <script src="../js/tema.js"></script>
+  <script src="../js/wasti.js"></script>
+  <script src="../js/riwayat.js"></script>
+</body>
+</html>

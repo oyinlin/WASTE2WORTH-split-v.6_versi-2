@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <script>(function(){try{var t=localStorage.getItem('w2w_tema');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <meta name="description" content="Waste2Worth: bank sampah digital Kota Medan. Ubah sampah jadi uang dengan penjemputan gratis ke rumah.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk - Waste2Worth</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/nav.css">
+  <link rel="icon" type="image/svg+xml" href="../gambar/favicon.svg">
+  <meta name="theme-color" content="#2e7d32">
+  <link rel="stylesheet" href="../css/v4.css">
+  <link rel="stylesheet" href="../css/v5.css">
+  <link rel="stylesheet" href="../css/v6.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../gambar/ikon/apple-touch-icon.png">
+</head>
+<body class="auth-body">
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo">
+        <div class="nav-logo-icon">
+          <i class="fas fa-recycle"></i>
+        </div>
+        <div class="nav-logo-text">Waste<strong>2</strong>Worth</div>
+      </a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="../index.html" class="nav-link">Beranda</a></li>
+        <li><a href="layanan.html" class="nav-link">Layanan</a></li>
+        <li><a href="kalkulator.html" class="nav-link">Kalkulator</a></li>
+        <li><a href="edukasi.html" class="nav-link">Edukasi</a></li>
+        <li><a href="katalog.html" class="nav-link">Katalog</a></li>
+        <li><a href="berita.html" class="nav-link">Berita</a></li>
+        <li><a href="riwayat.html" class="nav-link">Riwayat</a></li>
+        <li><a href="form-penjemputan.html" class="nav-link">Ajukan Penjemputan</a></li>
+      </ul>
+      <div class="nav-actions" id="navActions">
+        <a href="login.html" class="btn btn-outline">Masuk</a>
+        <a href="register.html" class="btn btn-primary">Daftar</a>
+      </div>
+      <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- AUTH CONTAINER -->
+  <div class="auth-container">
+
+    <!-- SISI KIRI: BRANDING -->
+    <div class="auth-brand">
+      <a href="../index.html" class="auth-logo">
+        <div class="nav-logo-icon">
+          <i class="fas fa-recycle"></i>
+        </div>
+        <span>Waste<strong>2</strong>Worth</span>
+      </a>
+
+      <h1>Selamat Datang Kembali! 👋</h1>
+      <p>Masuk untuk melanjutkan perjalanan hijauMu dan kelola sampahmu dengan mudah.</p>
+
+      <ul class="auth-benefits">
+        <li><i class="fas fa-check-circle"></i><span>Pantau transaksi real-time</span></li>
+        <li><i class="fas fa-check-circle"></i><span>Ajukan penjemputan cepat</span></li>
+        <li><i class="fas fa-check-circle"></i><span>Kelola saldo & pembayaran</span></li>
+        <li><i class="fas fa-check-circle"></i><span>Akses edukasi eksklusif</span></li>
+      </ul>
+
+      <div class="auth-illustration">
+        <i class="fas fa-user-circle"></i>
+      </div>
+    </div>
+
+    <!-- SISI KANAN: FORM -->
+    <div class="auth-form-wrapper">
+      <div class="auth-form-card">
+        <div class="auth-form-header">
+          <h2>Masuk ke Akun</h2>
+          <p>Belum punya akun? <a href="register.html">Daftar gratis</a></p>
+        </div>
+
+        <form id="formLogin" novalidate>
+
+          <div class="form-group">
+            <label for="email"><i class="fas fa-envelope"></i> Email</label>
+            <input 
+              type="email" 
+              id="email" 
+              class="form-control" 
+              placeholder="nama@email.com"
+              autocomplete="email"
+            >
+            <span class="error-message" id="error-email"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="password"><i class="fas fa-lock"></i> Password</label>
+            <div class="input-password">
+              <input 
+                type="password" 
+                id="password" 
+                class="form-control" 
+                placeholder="Masukkan password"
+                autocomplete="current-password"
+              >
+              <button type="button" class="toggle-password" data-target="password">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <span class="error-message" id="error-password"></span>
+          </div>
+
+          <div class="remember-forgot">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember">
+              <span class="checkmark"></span>
+              <span>Ingat saya</span>
+            </label>
+            <a href="#" id="linkLupa">Lupa password?</a>
+          </div>
+
+          <span class="error-message" id="error-login" style="text-align:center; display:block; margin-bottom:12px;"></span>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="btnLogin">
+            <i class="fas fa-sign-in-alt"></i> Masuk
+          </button>
+        </form>
+
+        <div class="auth-divider">
+          <span>atau masuk dengan</span>
+        </div>
+
+        <div class="social-login">
+          <button type="button" class="btn-social google" onclick="Toast.show('Masuk dengan Google belum tersedia. Gunakan email dan password.', 'info')">
+            <i class="fab fa-google"></i> Google
+          </button>
+          <button type="button" class="btn-social facebook" onclick="Toast.show('Masuk dengan Facebook belum tersedia. Gunakan email dan password.', 'info')">
+            <i class="fab fa-facebook-f"></i> Facebook
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LUPA PASSWORD (BAB 8 rekomendasi #9) -->
+  <div class="lupa-overlay" id="lupaModal" aria-hidden="true">
+    <div class="lupa-box" role="dialog" aria-labelledby="lupaTitle">
+      <button type="button" class="lupa-close" id="lupaClose" aria-label="Tutup"><i class="fas fa-times"></i></button>
+      <div class="lupa-icon"><i class="fas fa-key"></i></div>
+      <h3 id="lupaTitle">Reset Password</h3>
+      <p>Masukkan email terdaftar dan password baru kamu.</p>
+      <div class="form-group">
+        <label for="lupaEmail">Email</label>
+        <input type="email" id="lupaEmail" class="form-control" placeholder="nama@email.com">
+        <span class="error-message" id="error-lupaEmail"></span>
+      </div>
+      <div class="form-group">
+        <label for="lupaPass">Password Baru</label>
+        <input type="password" id="lupaPass" class="form-control" placeholder="Minimal 6 karakter">
+        <span class="error-message" id="error-lupaPass"></span>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="btnLupa"><i class="fas fa-save"></i> Simpan Password Baru</button>
+    </div>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/v4-effects.js"></script>
+  <script src="../js/pwa.js"></script>
+  <script src="../js/tema.js"></script>
+  <script src="../js/sosial.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <script>(function(){try{var t=localStorage.getItem('w2w_tema');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <meta name="description" content="Waste2Worth: bank sampah digital Kota Medan. Ubah sampah jadi uang dengan penjemputan gratis ke rumah.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Supir - Waste2Worth</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="../gambar/favicon.svg">
+  <meta name="theme-color" content="#2e7d32">
+  <link rel="stylesheet" href="../css/v4.css">
+  <link rel="stylesheet" href="../css/v5.css">
+  <link rel="stylesheet" href="../css/v6.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../gambar/ikon/apple-touch-icon.png">
+</head>
+<body class="dashboard-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="../index.html" class="sidebar-logo">
+        <div class="nav-logo-icon">
+          <i class="fas fa-recycle"></i>
+        </div>
+        <div class="nav-logo-text">Waste<strong>2</strong>Worth</div>
+      </a>
+      <button class="sidebar-close" id="sidebarClose">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="dashboard-supir.html" class="sidebar-link active">
+        <i class="fas fa-home"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="supir-jadwal.html" class="sidebar-link">
+        <i class="fas fa-truck"></i>
+        <span>Jadwal Penjemputan</span>
+      </a>
+      <a href="supir-update-status.html" class="sidebar-link">
+        <i class="fas fa-edit"></i>
+        <span>Update Status</span>
+      </a>
+          <a href="profil.html" class="sidebar-link"><i class="fas fa-user-circle"></i><span>Profil Saya</span></a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="sidebar-link logout-btn" onclick="logoutUser()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- OVERLAY (untuk mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="topbar-toggle" id="topbarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="topbar-title">
+        <h1>Dashboard Supir</h1>
+        <p id="tanggalHariIni"></p>
+      </div>
+      <div class="topbar-user">
+        <div class="user-info">
+          <span class="user-name" id="userName">Supir</span>
+          <span class="user-role">Supir</span>
+        </div>
+        <div class="user-avatar" id="userAvatar">S</div>
+      </div>
+    </header>
+
+    <!-- WELCOME BANNER -->
+    <section class="welcome-banner">
+      <div class="welcome-content">
+        <h2>Selamat Datang, <span id="welcomeName">Supir</span>! 👋</h2>
+        <p>Cek tugas penjemputan hari ini dan update status di lapangan.</p>
+        <div class="welcome-actions">
+          <a href="supir-jadwal.html" class="btn btn-white">
+            <i class="fas fa-truck"></i> Lihat Jadwal
+          </a>
+        </div>
+      </div>
+      <div class="welcome-illustration">
+        <i class="fas fa-truck"></i>
+      </div>
+    </section>
+
+    <!-- STAT CARDS -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon icon-orange">
+          <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Tugas Hari Ini</span>
+          <h3 class="stat-value" id="tugasHariIni">0</h3>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon icon-blue">
+          <i class="fas fa-truck-moving"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Sedang Diproses</span>
+          <h3 class="stat-value" id="sedangDiproses">0</h3>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon icon-green">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Selesai Hari Ini</span>
+          <h3 class="stat-value" id="selesaiHariIni">0</h3>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon icon-purple">
+          <i class="fas fa-weight-hanging"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Total Berat</span>
+          <h3 class="stat-value" id="totalBerat">0 kg</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAFTAR TUGAS -->
+    <section class="riwayat-section">
+      <div class="section-header-flex">
+        <h2 class="section-title">Tugas Penjemputan</h2>
+        <a href="supir-jadwal.html" class="lihat-semua">
+          Lihat Semua <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="riwayat-card">
+        <div id="emptyTugas" class="empty-riwayat">
+          <i class="fas fa-clipboard-check"></i>
+          <p>Belum ada tugas penjemputan</p>
+          <span>Tugas akan muncul setelah admin menugaskanmu</span>
+        </div>
+
+        <div class="table-wrapper" id="tableWrapper" style="display:none;">
+          <table class="table-riwayat">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Pelanggan</th>
+                <th>Alamat</th>
+                <th>Kecamatan</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="bodyTugas"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/v4-effects.js"></script>
+  <script src="../js/pwa.js"></script>
+  <script src="../js/tema.js"></script>
+  <script src="../js/notif.js"></script>
+  <script src="../js/dashboard-supir.js"></script>
+</body>
+</html>

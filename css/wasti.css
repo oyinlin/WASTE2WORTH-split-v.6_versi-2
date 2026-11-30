@@ -1,0 +1,99 @@
+/* ============================================
+   WASTI v4 - Widget asisten sampah
+   ============================================ */
+.wasti { position: fixed; right: 22px; bottom: 22px; z-index: 9000; font-family: 'Poppins', system-ui, sans-serif; }
+
+.wasti-fab {
+  position: relative; width: 62px; height: 62px; display: flex; align-items: center; justify-content: center;
+  font-size: 26px; color: #fff; cursor: pointer; border: none; border-radius: 50%;
+  background: linear-gradient(135deg, #2e7d32, #66bb6a);
+  box-shadow: 0 12px 28px rgba(46, 125, 50, 0.45);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: wastiPulse 2.8s ease-in-out infinite;
+}
+.wasti-fab:hover { transform: scale(1.1) rotate(-6deg); }
+.wasti.open .wasti-fab { animation: none; transform: scale(0.9); }
+.wasti-fab-dot {
+  position: absolute; top: 4px; right: 4px; width: 14px; height: 14px; border-radius: 50%;
+  background: #ff9800; border: 2px solid #fff;
+}
+@keyframes wastiPulse {
+  0%, 100% { box-shadow: 0 12px 28px rgba(46,125,50,0.45), 0 0 0 0 rgba(76,175,80,0.45); }
+  50% { box-shadow: 0 12px 28px rgba(46,125,50,0.45), 0 0 0 14px rgba(76,175,80,0); }
+}
+
+.wasti-panel {
+  position: absolute; right: 0; bottom: 78px; width: 368px; max-width: calc(100vw - 28px);
+  height: 540px; max-height: calc(100vh - 120px);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: #fff; border-radius: 22px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
+  opacity: 0; visibility: hidden; transform: translateY(20px) scale(0.96); transform-origin: bottom right;
+  transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0.28s;
+}
+.wasti.open .wasti-panel { opacity: 1; visibility: visible; transform: none; }
+
+.wasti-head {
+  display: flex; align-items: center; gap: 12px; padding: 16px 18px; color: #fff;
+  background: linear-gradient(135deg, #1b5e20, #43a047);
+}
+.wasti-avatar {
+  width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; font-size: 18px;
+  background: rgba(255,255,255,0.2); border-radius: 14px;
+}
+.wasti-title { flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
+.wasti-title strong { font-size: 16px; }
+.wasti-title small { font-size: 12px; opacity: 0.9; display: flex; align-items: center; gap: 6px; }
+.wasti-online { width: 8px; height: 8px; border-radius: 50%; background: #b9f6ca; box-shadow: 0 0 0 3px rgba(185,246,202,0.3); }
+.wasti-x {
+  width: 34px; height: 34px; color: #fff; cursor: pointer; border: none; border-radius: 50%;
+  background: rgba(255,255,255,0.16); transition: background 0.2s;
+}
+.wasti-x:hover { background: rgba(255,255,255,0.3); }
+
+.wasti-body {
+  flex: 1; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px;
+  background: #f5f8f5; scroll-behavior: smooth;
+}
+.wasti-msg {
+  max-width: 86%; padding: 10px 14px; font-size: 13.5px; line-height: 1.55; border-radius: 16px; word-wrap: break-word;
+  animation: wastiIn 0.3s ease;
+}
+.wasti-msg a { color: #2e7d32; font-weight: 600; text-decoration: underline; }
+.wasti-bot { align-self: flex-start; color: #1a1a2e; background: #fff; border-bottom-left-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.wasti-user { align-self: flex-end; color: #fff; background: linear-gradient(135deg, #2e7d32, #4caf50); border-bottom-right-radius: 4px; }
+.wasti-user a { color: #fff; }
+@keyframes wastiIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.wasti-typing { display: inline-flex; gap: 5px; padding: 14px 16px; }
+.wasti-typing span { width: 7px; height: 7px; border-radius: 50%; background: #9e9e9e; animation: wastiDot 1s infinite ease-in-out; }
+.wasti-typing span:nth-child(2) { animation-delay: 0.15s; }
+.wasti-typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes wastiDot { 0%, 80%, 100% { transform: translateY(0); opacity: 0.5; } 40% { transform: translateY(-6px); opacity: 1; } }
+
+.wasti-chips { display: flex; gap: 8px; padding: 10px 12px; overflow-x: auto; background: #f5f8f5; border-top: 1px solid #e8efe8; scrollbar-width: none; }
+.wasti-chips::-webkit-scrollbar { display: none; }
+.wasti-chips button {
+  flex-shrink: 0; padding: 7px 13px; font: inherit; font-size: 12px; font-weight: 500; color: #2e7d32; cursor: pointer;
+  background: #fff; border: 1px solid #c8e6c9; border-radius: 50px; transition: all 0.2s ease;
+}
+.wasti-chips button:hover { color: #fff; background: #43a047; border-color: #43a047; transform: translateY(-1px); }
+
+.wasti-form { display: flex; gap: 8px; padding: 12px; background: #fff; border-top: 1px solid #eee; }
+.wasti-form input {
+  flex: 1; padding: 11px 16px; font: inherit; font-size: 14px; color: #1a1a2e;
+  border: 2px solid #e0e0e0; border-radius: 50px; outline: none; transition: border-color 0.2s;
+}
+.wasti-form input:focus { border-color: #4caf50; }
+.wasti-form button {
+  width: 44px; height: 44px; color: #fff; cursor: pointer; border: none; border-radius: 50%;
+  background: linear-gradient(135deg, #2e7d32, #4caf50); transition: transform 0.2s;
+}
+.wasti-form button:hover { transform: scale(1.08); }
+.wasti-foot { padding: 6px 12px 10px; font-size: 10.5px; text-align: center; color: #9e9e9e; background: #fff; }
+
+@media (max-width: 576px) {
+  .wasti { right: 14px; bottom: 14px; }
+  .wasti-panel { position: fixed; right: 10px; left: 10px; bottom: 88px; width: auto; max-width: none; height: calc(100vh - 110px); }
+}
+@media print { .wasti { display: none; } }
+@media (prefers-reduced-motion: reduce) { .wasti-fab { animation: none; } .wasti-msg { animation: none; } }

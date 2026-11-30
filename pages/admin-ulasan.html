@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <script>(function(){try{var t=localStorage.getItem('w2w_tema');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <meta name="description" content="Waste2Worth: bank sampah digital Kota Medan. Ubah sampah jadi uang dengan penjemputan gratis ke rumah.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ulasan Pelanggan - Waste2Worth</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="../gambar/favicon.svg">
+  <meta name="theme-color" content="#2e7d32">
+  <link rel="stylesheet" href="../css/v4.css">
+  <link rel="stylesheet" href="../css/v5.css">
+  <link rel="stylesheet" href="../css/v6.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../gambar/ikon/apple-touch-icon.png">
+</head>
+<body class="dashboard-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="../index.html" class="sidebar-logo">
+        <div class="nav-logo-icon"><i class="fas fa-recycle"></i></div>
+        <div class="nav-logo-text">Waste<strong>2</strong>Worth</div>
+      </a>
+      <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-link logout-btn" onclick="logoutUser()">
+        <i class="fas fa-sign-out-alt"></i><span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="topbar-toggle" id="topbarToggle"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title">
+        <h1>Ulasan Pelanggan</h1>
+        <p>Tinjau ulasan sebelum tampil di beranda</p>
+      </div>
+      <div class="topbar-user">
+        <div class="user-info">
+          <span class="user-name" id="userName">-</span>
+          <span class="user-role" id="userRoleLabel">-</span>
+        </div>
+        <div class="user-avatar" id="userAvatar">U</div>
+      </div>
+    </header>
+
+    <section class="stats-grid" style="margin-bottom:24px;">
+      <div class="stat-card"><div class="stat-icon icon-orange"><i class="fas fa-hourglass-half"></i></div>
+        <div class="stat-info"><span class="stat-label">Menunggu Tinjauan</span><h3 class="stat-value" id="uMenunggu">0</h3></div></div>
+      <div class="stat-card"><div class="stat-icon icon-green"><i class="fas fa-check-circle"></i></div>
+        <div class="stat-info"><span class="stat-label">Tampil di Beranda</span><h3 class="stat-value" id="uSetuju">0</h3></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#ffebee;color:#f44336;"><i class="fas fa-eye-slash"></i></div>
+        <div class="stat-info"><span class="stat-label">Disembunyikan</span><h3 class="stat-value" id="uSembunyi">0</h3></div></div>
+      <div class="stat-card"><div class="stat-icon icon-blue"><i class="fas fa-star"></i></div>
+        <div class="stat-info"><span class="stat-label">Rata-rata Bintang</span><h3 class="stat-value" id="uRata">0</h3></div></div>
+    </section>
+
+    <section class="filter-bar" style="margin-bottom:18px;">
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="Menunggu">Menunggu</button>
+        <button class="filter-btn" data-filter="Disetujui">Tampil</button>
+        <button class="filter-btn" data-filter="Ditolak">Disembunyikan</button>
+        <button class="filter-btn" data-filter="all">Semua</button>
+      </div>
+    </section>
+
+    <div id="listUlasan" class="ulasan-admin-list"></div>
+    <div class="chart-empty" id="kosongUlasan" style="display:none;">Tidak ada ulasan pada kategori ini.</div>
+  </main>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/v4-effects.js"></script>
+  <script src="../js/pwa.js"></script>
+  <script src="../js/tema.js"></script>
+  <script src="../js/media.js"></script>
+  <script src="../js/ulasan.js"></script>
+  <script src="../js/reader.js"></script>
+  <script src="../js/shell.js"></script>
+  <script src="../js/notif.js"></script>
+  <script src="../js/admin-ulasan.js"></script>
+</body>
+</html>

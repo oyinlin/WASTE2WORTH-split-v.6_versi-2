@@ -1,0 +1,385 @@
+<!-- v6 versi 2 -->
+<!-- cuman ada perubahan dikit di bagian ajukan sekrang dasboard pengguna , jadi lebih kecil ukiran kotaknnya -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <script>(function(){try{var t=localStorage.getItem('w2w_tema');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waste2Worth - Ubah Sampahmu, Ubah Masa Depan</title>
+  <meta name="description" content="Platform bank sampah digital pertama di Medan.">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="icon" type="image/svg+xml" href="gambar/favicon.svg">
+  <meta name="theme-color" content="#2e7d32">
+  <link rel="stylesheet" href="css/v4.css">
+  <link rel="stylesheet" href="css/v5.css">
+  <link rel="stylesheet" href="css/v6.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <link rel="stylesheet" href="css/wasti.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="gambar/ikon/apple-touch-icon.png">
+  <meta property="og:title" content="Waste2Worth - Bank Sampah Digital Medan">
+  <meta property="og:description" content="Ubah sampahmu jadi uang. Penjemputan gratis ke rumah di Kota Medan.">
+  <meta property="og:type" content="website">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon">
+          <i class="fas fa-recycle"></i>
+        </div>
+        <div class="nav-logo-text">
+          Waste<strong>2</strong>Worth
+        </div>
+      </a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link active" aria-current="page">Beranda</a></li>
+        <li><a href="pages/layanan.html" class="nav-link">Layanan</a></li>
+        <li><a href="pages/kalkulator.html" class="nav-link">Kalkulator</a></li>
+        <li><a href="pages/edukasi.html" class="nav-link">Edukasi</a></li>
+        <li><a href="pages/katalog.html" class="nav-link">Katalog</a></li>
+        <li><a href="pages/berita.html" class="nav-link">Berita</a></li>
+        <li><a href="pages/riwayat.html" class="nav-link">Riwayat</a></li>
+        <li><a href="pages/form-penjemputan.html" class="nav-link">Ajukan Penjemputan</a></li>
+      </ul>
+      <div class="nav-actions" id="navActions">
+        <a href="pages/login.html" class="btn btn-outline">Masuk</a>
+        <a href="pages/register.html" class="btn btn-primary">Daftar</a>
+      </div>
+      <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="beranda">
+    <div class="hero-overlay"></div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <span class="hero-badge"><i class="fas fa-leaf"></i> #UbahSampahJadiBerkah</span>
+        <h1 class="hero-title">Ubah Sampahmu,<br><span class="highlight">Ubah Masa Depan</span></h1>
+        <p class="hero-desc">Platform bank sampah digital pertama di Medan yang menghubungkan masyarakat dengan ekonomi sirkular. Dapatkan keuntungan sambil menyelamatkan lingkungan!</p>
+        <div class="hero-buttons">
+          <a href="pages/register.html" class="btn btn-primary btn-lg" id="heroDaftar"><i class="fas fa-user-plus"></i> Daftar Sekarang</a>
+          <a href="#cara-kerja" class="btn btn-white btn-lg"><i class="fas fa-play-circle"></i> Pelajari Dulu</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3 data-count="15234">0</h3>
+            <p>Pengguna Aktif</p>
+          </div>
+          <div class="stat-item">
+            <h3 data-count="8567">0</h3>
+            <p>Ton Sampah</p>
+          </div>
+          <div class="stat-item">
+            <h3 data-count="48">0</h3>
+            <p>Bank Sampah</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero-image">
+        <div class="hero-recycle">
+          <div class="hero-recycle-glow"></div>
+          <div class="hero-recycle-ring-2"></div>
+          <div class="hero-recycle-ring"></div>
+          <div class="hero-recycle-circle">
+            <i class="fas fa-recycle hero-recycle-icon"></i>
+          </div>
+          
+          <div class="recycle-badge recycle-badge-1">
+            <div class="badge-icon icon-money"><i class="fas fa-money-bill-wave"></i></div>
+            <div class="badge-text">
+              <strong>+Rp 50.000</strong>
+              <span>Dari sampahmu</span>
+            </div>
+          </div>
+          
+          <div class="recycle-badge recycle-badge-2">
+            <div class="badge-icon icon-truck"><i class="fas fa-truck"></i></div>
+            <div class="badge-text">
+              <strong>Penjemputan</strong>
+              <span>Gratis ke rumah</span>
+            </div>
+          </div>
+          
+          <div class="recycle-badge recycle-badge-3">
+            <div class="badge-icon icon-check"><i class="fas fa-check-circle"></i></div>
+            <div class="badge-text">
+              <strong>Selesai</strong>
+              <span>Dana cair</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO EDUKASI -->
+  <section class="video-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge"><i class="fas fa-play"></i> Video Edukasi</span>
+        <h2>Lihat Dampak Sampah Terhadap Lingkungan</h2>
+      </div>
+      <div class="video-wrapper">
+        <video 
+          src="video/sampah-lingkungan.mp4" 
+          poster="gambar/sampah-lingkungan.png"
+          controls 
+          preload="metadata"
+          style="width:100%;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,0.15);"
+        >
+          Browser kamu tidak mendukung video.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- FITUR -->
+  <section class="features" id="fitur">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge"><i class="fas fa-star"></i> Layanan Kami</span>
+        <h2>Fitur Unggulan</h2>
+        <p>Solusi lengkap untuk pengelolaan sampah di Kota Medan</p>
+      </div>
+      <div class="features-grid">
+        <a href="pages/layanan.html" class="feature-card">
+          <div class="feature-icon icon-green"><i class="fas fa-map-marked-alt"></i></div>
+          <h3>Peta Bank Sampah</h3>
+          <p>Temukan bank sampah di seluruh Medan dengan informasi lengkap lokasi dan jam operasional.</p>
+          <span class="feature-link">Cari Lokasi <i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="pages/kalkulator.html" class="feature-card">
+          <div class="feature-icon icon-blue"><i class="fas fa-calculator"></i></div>
+          <h3>Kalkulator Nilai</h3>
+          <p>Hitung estimasi nilai rupiah dari sampahmu berdasarkan harga pasar terkini.</p>
+          <span class="feature-link">Hitung Sekarang <i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="pages/edukasi.html" class="feature-card">
+          <div class="feature-icon icon-orange"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Edukasi & Tutorial</h3>
+          <p>Pelajari cara memilah sampah dan membuat kerajinan daur ulang dari para ahli.</p>
+          <span class="feature-link">Pelajari <i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="pages/katalog.html" class="feature-card">
+          <div class="feature-icon icon-purple"><i class="fas fa-shopping-bag"></i></div>
+          <h3>Marketplace</h3>
+          <p>Temukan produk kreatif dari hasil daur ulang karya UMKM binaan Medan.</p>
+          <span class="feature-link">Jelajahi <i class="fas fa-arrow-right"></i></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA KERJA -->
+  <section class="how-it-works" id="cara-kerja">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge"><i class="fas fa-cogs"></i> Mudah & Cepat</span>
+        <h2>Cara Kerja Waste2Worth</h2>
+        <p>Hanya 3 langkah untuk mulai menghasilkan dari sampahmu</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-icon"><i class="fas fa-user-plus"></i></div>
+          <h3>Daftar Akun</h3>
+          <p>Buat akun gratis dalam 1 menit. Cukup isi nama, email, dan password.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-icon"><i class="fas fa-truck"></i></div>
+          <h3>Setor Sampah</h3>
+          <p>Ajukan penjemputan atau antar langsung ke bank sampah terdekat.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-icon"><i class="fas fa-money-bill-wave"></i></div>
+          <h3>Dapat Uang</h3>
+          <p>Terima pembayaran langsung ke rekening setelah sampah ditimbang.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONI -->
+  <section class="testimonials" id="testimoni">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge"><i class="fas fa-star"></i> Ulasan Pelanggan</span>
+        <h2>Apa Kata Mereka?</h2>
+        <p>Ulasan asli dari pelanggan yang sudah menyetor sampah lewat Waste2Worth</p>
+      </div>
+      <div id="ulasanBeranda"></div>
+    </div>
+  </section>
+
+  <!-- BERITA -->
+  <section class="news" id="berita">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge"><i class="fas fa-newspaper"></i> Berita Terbaru</span>
+        <h2>Update Lingkungan Medan</h2>
+        <p>Informasi terkini seputar pengelolaan sampah di Kota Medan</p>
+      </div>
+      <div class="news-grid">
+        <a href="#" class="news-card">
+          <div class="news-image" style="background-image: url('gambar/peresmian.png');"></div>
+          <div class="news-content">
+            <span class="news-date"><i class="fas fa-calendar"></i> 10 Maret 2026</span>
+            <h3>Pemko Medan Resmikan 10 Bank Sampah Baru</h3>
+            <p>Pemerintah Kota Medan meresmikan 10 bank sampah baru di berbagai kecamatan.</p>
+            <span class="news-link">Baca Selengkapnya <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="#" class="news-card">
+          <div class="news-image" style="background-image: url('gambar/plastiknaik.png');"></div>
+          <div class="news-content">
+            <span class="news-date"><i class="fas fa-calendar"></i> 5 Maret 2026</span>
+            <h3>Harga Sampah Plastik Naik 15% di Maret 2026</h3>
+            <p>Bank Sampah Medan menaikkan harga beli sampah plastik jenis PET hingga 15%.</p>
+            <span class="news-link">Baca Selengkapnya <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="#" class="news-card">
+          <div class="news-image" style="background-image: url('gambar/sampah-lingkungan.png');"></div>
+          <div class="news-content">
+            <span class="news-date"><i class="fas fa-calendar"></i> 28 Februari 2026</span>
+            <h3>Waste2Worth Raih Penghargaan Inovasi Digital</h3>
+            <p>Platform bank sampah digital Waste2Worth mendapatkan penghargaan inovasi terbaik.</p>
+            <span class="news-link">Baca Selengkapnya <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (v4) -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge"><i class="fas fa-circle-question"></i> Pertanyaan Umum</span>
+        <h2>Sering Ditanyakan</h2>
+        <p>Jawaban singkat sebelum kamu mulai menyetor sampah</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Apakah penjemputan sampah benar-benar gratis?</span><i class="fas fa-plus"></i></button>
+          <div class="faq-a"><p>Ya. Penjemputan ke rumah di Kota Medan gratis. Kamu cukup memilah dan mengumpulkan sampahnya, lalu supir kami datang sesuai jadwal yang kamu pilih.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Jenis sampah apa saja yang diterima?</span><i class="fas fa-plus"></i></button>
+          <div class="faq-a"><p>Plastik, botol plastik, kardus, kertas, logam, dan kaleng. Sampah organik, limbah B3 (baterai, lampu neon, obat), popok, dan pecahan kaca belum diterima.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Bagaimana nilai sampah dihitung?</span><i class="fas fa-plus"></i></button>
+          <div class="faq-a"><p>Kamu bisa memperkirakannya di kalkulator memakai harga per kg. Nilai akhir mengikuti berat yang ditimbang supir dan dikonfirmasi admin, jadi bisa sedikit berbeda dari estimasi.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Kapan uangnya masuk dan bagaimana cara menariknya?</span><i class="fas fa-plus"></i></button>
+          <div class="faq-a"><p>Begitu admin mengonfirmasi pembayaran, dana langsung masuk ke saldo W2W di akunmu. Kamu sendiri yang mencairkannya ke e-wallet atau m-banking mulai Rp 10.000, dan dana langsung cair tanpa menunggu persetujuan admin.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Apa itu Poin Hijau dan level?</span><i class="fas fa-plus"></i></button>
+          <div class="faq-a"><p>Setiap 1 kg sampah yang sudah dibayar (berat timbangan aktual) memberi 10 Poin Hijau, dan ulasan yang disetujui admin memberi tambahan 25 poin. Poin bisa ditukar menjadi saldo W2W atau donasi tanam pohon, dan menaikkan levelmu dari Bibit sampai Hutan.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false"><span>Bisakah saya bertanya langsung ke asisten?</span><i class="fas fa-plus"></i></button>
+          <div class="faq-a"><p>Bisa. Klik ikon chat hijau di pojok kanan bawah untuk bertanya ke Wasti tentang harga, jenis sampah, status transaksi, dan cara memakai Waste2Worth.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <div class="cta-wrapper">
+        <h2 id="ctaJudul">Siap Menjadi Bagian dari Perubahan?</h2>
+        <p id="ctaTeks">Bergabung dengan ribuan pengguna di Medan yang telah berkontribusi mengurangi sampah dan mendapatkan keuntungan.</p>
+        <div class="cta-buttons" id="ctaTombol">
+          <a href="pages/register.html" class="btn btn-white btn-lg" id="ctaDaftar"><i class="fas fa-user-plus"></i> Daftar Sekarang</a>
+          <a href="pages/login.html" class="btn btn-outline-white btn-lg" id="ctaMasuk"><i class="fas fa-sign-in-alt"></i> Sudah Punya Akun</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <div class="nav-logo-icon">
+              <i class="fas fa-recycle"></i>
+            </div>
+            <span>Waste<strong>2</strong>Worth</span>
+          </div>
+          <p>Platform bank sampah digital pertama di Medan yang menghubungkan masyarakat dengan ekonomi sirkular.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#fitur">Fitur</a></li>
+            <li><a href="#cara-kerja">Cara Kerja</a></li>
+            <li><a href="#testimoni">Ulasan</a></li>
+            <li><a href="#berita">Berita</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Layanan</h4>
+          <ul>
+            <li><a href="pages/layanan.html">Peta Bank Sampah</a></li>
+            <li><a href="pages/kalkulator.html">Kalkulator Nilai</a></li>
+            <li><a href="pages/edukasi.html">Edukasi</a></li>
+            <li><a href="pages/katalog.html">Katalog Produk</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kontak</h4>
+          <ul class="footer-contact">
+            <li><i class="fas fa-map-marker-alt"></i> Medan, Sumatera Utara</li>
+            <li><i class="fas fa-envelope"></i> info@waste2worth.id</li>
+            <li><i class="fas fa-phone"></i> +62 812-3456-7890</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Waste2Worth. All rights reserved.</p>
+        <p>Dibuat dengan <i class="fas fa-heart"></i> untuk lingkungan Medan</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="js/common.js"></script>
+  <script src="js/v4-effects.js"></script>
+  <script src="js/pwa.js"></script>
+  <script src="js/tema.js"></script>
+  <script src="js/wasti.js"></script>
+  <script src="js/reader.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/ulasan.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

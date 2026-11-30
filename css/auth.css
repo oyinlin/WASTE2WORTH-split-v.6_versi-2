@@ -1,0 +1,747 @@
+/* ============================================
+   AUTH CSS - Register & Login
+   ============================================ */
+
+/* ========== BODY AUTH ========== */
+.auth-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  padding: 100px 20px 40px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ========== BACKGROUND DECORATION ========== */
+.auth-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.auth-bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.circle-1 {
+  width: 400px;
+  height: 400px;
+  top: -150px;
+  left: -150px;
+  animation: float 8s ease-in-out infinite;
+}
+
+.circle-2 {
+  width: 300px;
+  height: 300px;
+  bottom: -100px;
+  right: -100px;
+  animation: float 10s ease-in-out infinite reverse;
+}
+
+.circle-3 {
+  width: 200px;
+  height: 200px;
+  top: 40%;
+  right: 10%;
+  background: rgba(255, 152, 0, 0.15);
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* ========== AUTH CONTAINER ========== */
+.auth-container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1100px;
+  width: 100%;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  overflow: hidden;
+  margin-top: 20px;
+  margin-bottom: 40px;
+}
+
+/* ========== SISI KIRI: BRANDING ========== */
+.auth-brand {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: var(--white);
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-brand::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.auth-brand::after {
+  content: '';
+  position: absolute;
+  bottom: -80px;
+  left: -80px;
+  width: 250px;
+  height: 250px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+}
+
+.auth-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+  text-decoration: none;
+}
+
+.auth-logo .nav-logo-icon {
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-logo .nav-logo-icon i {
+  font-size: 22px;
+  color: white;
+  animation: spin-slow 4s linear infinite;
+}
+
+.auth-logo strong {
+  color: var(--accent);
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.auth-brand h1 {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-brand > p {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 30px;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  padding: 0;
+}
+
+.auth-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.auth-benefits li i {
+  color: var(--accent);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.auth-illustration {
+  margin-top: auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-illustration i {
+  font-size: 100px;
+  color: rgba(255, 255, 255, 0.15);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* ========== SISI KANAN: FORM ========== */
+.auth-form-wrapper {
+  padding: 50px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-form-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-form-header {
+  margin-bottom: 30px;
+}
+
+.auth-form-header h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.auth-form-header p {
+  font-size: 14px;
+  color: var(--gray-700);
+}
+
+.auth-form-header a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.auth-form-header a:hover {
+  text-decoration: underline;
+}
+
+/* ========== FORM ELEMENTS ========== */
+.auth-form-card .form-group {
+  margin-bottom: 20px;
+}
+
+.auth-form-card label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.auth-form-card label i {
+  color: var(--primary);
+  margin-right: 4px;
+  font-size: 13px;
+}
+
+.auth-form-card .form-control {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--gray-900);
+  background: var(--white);
+  border: 2px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.auth-form-card .form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.1);
+}
+
+.auth-form-card .form-control::placeholder {
+  color: var(--gray-500);
+}
+
+.input-password {
+  position: relative;
+}
+
+.input-password .form-control {
+  padding-right: 50px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-500);
+  font-size: 16px;
+  padding: 8px;
+  transition: var(--transition);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.toggle-password:hover {
+  color: var(--primary);
+}
+
+.error-message {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--danger);
+  min-height: 18px;
+}
+
+/* ========== BUTTON ========== */
+.auth-form-card .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  cursor: pointer;
+  border: 2px solid transparent;
+  font-family: inherit;
+  text-decoration: none;
+}
+
+.auth-form-card .btn-primary {
+  background: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+}
+
+.auth-form-card .btn-primary:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+}
+
+.auth-form-card .btn-block {
+  width: 100%;
+}
+
+.auth-form-card .btn-lg {
+  padding: 16px 32px;
+  font-size: 16px;
+}
+
+/* ========== CHECKBOX (v.2 - rapi & beranimasi) ========== */
+/* Catatan perbaikan: aturan ".auth-form-card label" (display:block) dulu
+   menimpa ".checkbox-label" sehingga kotak centang tidak punya ukuran.
+   Selector di bawah dibuat lebih spesifik supaya tetap flex. */
+.checkbox-label,
+.auth-form-card label.checkbox-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0;
+  cursor: pointer;
+  user-select: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--gray-700);
+}
+
+.checkbox-label input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.checkmark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  background: var(--white);
+  border: 2px solid #cfd8cf;
+  border-radius: 7px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: background 0.25s ease, border-color 0.25s ease,
+              box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+/* tanda centang digambar dengan border, muncul dengan efek "pop" */
+.checkmark::after {
+  content: '';
+  width: 6px;
+  height: 11px;
+  margin-top: -2px;
+  border: solid var(--white);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.checkbox-label:hover .checkmark {
+  border-color: var(--primary-light);
+  background: var(--primary-bg);
+}
+
+.checkbox-label:active .checkmark {
+  transform: scale(0.92);
+}
+
+.checkbox-label input:checked + .checkmark {
+  background: linear-gradient(135deg, #2e7d32, #4caf50);
+  border-color: var(--primary);
+  box-shadow: 0 4px 10px rgba(46, 125, 50, 0.35);
+}
+
+.checkbox-label input:checked + .checkmark::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.checkbox-label input:checked ~ span:not(.checkmark) {
+  color: var(--gray-900);
+}
+
+.checkbox-label input:focus-visible + .checkmark {
+  outline: 3px solid rgba(76, 175, 80, 0.4);
+  outline-offset: 2px;
+}
+
+/* error: kotak jadi merah kalau pesan error muncul */
+.form-check:has(.error-message:not(:empty)) .checkmark {
+  border-color: var(--danger);
+  background: #fff5f5;
+  animation: checkShake 0.35s ease;
+}
+
+.form-check .error-message {
+  margin-top: 6px;
+  margin-left: 34px;
+}
+
+@keyframes checkShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.checkbox-label a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.checkbox-label a:hover {
+  text-decoration: underline;
+}
+
+/* ========== REMEMBER FORGOT ========== */
+.remember-forgot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px 0 24px;
+  font-size: 13px;
+}
+
+.remember-forgot a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.remember-forgot a:hover {
+  text-decoration: underline;
+}
+
+/* ========== DIVIDER ========== */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+  color: var(--gray-500);
+  font-size: 13px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gray-300);
+}
+
+/* ========== SOCIAL LOGIN ========== */
+.social-login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 2px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--gray-900);
+  transition: var(--transition);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-social:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.btn-social.google:hover { color: #db4437; border-color: #db4437; }
+.btn-social.facebook:hover { color: #4267b2; border-color: #4267b2; }
+
+/* ========== DEMO AKUN ========== */
+.demo-akun {
+  margin-top: 24px;
+  padding: 16px;
+  background: #f5f5f5;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #616161;
+  border-left: 4px solid var(--primary);
+}
+
+.demo-akun strong {
+  color: var(--primary);
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.demo-list {
+  line-height: 1.8;
+}
+
+.demo-list span {
+  font-weight: 600;
+  color: var(--dark);
+}
+
+/* ========== PASSWORD STRENGTH ========== */
+.password-strength {
+  margin-top: 8px;
+  display: none;
+}
+
+.password-strength.show {
+  display: block;
+}
+
+.strength-bar {
+  height: 4px;
+  background: var(--gray-300);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.strength-bar::after {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 0;
+  transition: var(--transition);
+  border-radius: 2px;
+}
+
+.strength-bar.weak::after { width: 33%; background: var(--danger); }
+.strength-bar.medium::after { width: 66%; background: var(--warning); }
+.strength-bar.strong::after { width: 100%; background: var(--success); }
+
+.strength-text {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.strength-text.weak { color: var(--danger); }
+.strength-text.medium { color: var(--warning); }
+.strength-text.strong { color: var(--success); }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .auth-body {
+    padding: 90px 15px 30px;
+  }
+  
+  .auth-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .auth-brand {
+    padding: 40px 30px;
+  }
+  
+  .auth-brand h1 {
+    font-size: 24px;
+  }
+  
+  .auth-illustration {
+    display: none;
+  }
+  
+  .auth-form-wrapper {
+    padding: 40px 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-body {
+    padding: 80px 10px 20px;
+  }
+  
+  .auth-brand {
+    padding: 30px 20px;
+  }
+  
+  .auth-form-wrapper {
+    padding: 30px 20px;
+  }
+  
+  .auth-form-header h2 {
+    font-size: 24px;
+  }
+  
+  .social-login {
+    grid-template-columns: 1fr;
+  }
+  
+  .remember-forgot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+/* Tempel di bagian paling bawah auth.css */
+@media (max-width: 768px) {
+    .modal {
+        padding: 10px;
+        align-items: flex-start;
+        padding-top: 80px;
+    }
+    .modal-content {
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(100vh - 90px);
+        border-radius: 20px;
+        padding: 25px 20px;
+        margin: 0 auto;
+    }
+    .close-modal {
+        top: 15px;
+        right: 18px;
+        font-size: 1.3rem;
+        background: rgba(0,0,0,0.05);
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+    }
+}
+
+/* ========== DAFTAR KEUNGGULAN (centang) - v.2 ========== */
+/* Ikon centang-lingkaran lama diganti badge bulat dengan tanda centang bersih */
+.auth-benefits li {
+  padding: 2px 0;
+  transition: transform 0.25s ease;
+}
+
+.auth-benefits li:hover {
+  transform: translateX(4px);
+}
+
+.auth-benefits li i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+  color: var(--white);
+  background: linear-gradient(135deg, #ffb74d, #ff9800);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(255, 152, 0, 0.22);
+}
+
+.auth-benefits li i::before {
+  content: '\f00c';
+}
+
+
+/* ========== MODAL LUPA PASSWORD (v.2) ========== */
+.lupa-overlay {
+  position: fixed; inset: 0; z-index: 99999;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(0,0,0,0.55); backdrop-filter: blur(4px);
+  opacity: 0; visibility: hidden; transition: all 0.25s ease;
+}
+.lupa-overlay.show { opacity: 1; visibility: visible; }
+.lupa-box {
+  position: relative; width: 100%; max-width: 420px; padding: 32px 28px;
+  background: #fff; border-radius: 20px; box-shadow: 0 30px 70px rgba(0,0,0,0.3);
+  transform: translateY(14px) scale(0.97); transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.lupa-overlay.show .lupa-box { transform: none; }
+.lupa-box h3 { font-size: 20px; margin-bottom: 6px; color: var(--gray-900); }
+.lupa-box > p { font-size: 13px; color: var(--gray-700); margin-bottom: 20px; }
+.lupa-icon {
+  width: 54px; height: 54px; margin-bottom: 14px; display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: #fff; background: linear-gradient(135deg, #2e7d32, #4caf50); border-radius: 16px;
+  box-shadow: 0 8px 18px rgba(46,125,50,0.35);
+}
+.lupa-close {
+  position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border: none; cursor: pointer;
+  color: var(--gray-700); background: var(--gray-100); border-radius: 50%;
+}
+.lupa-close:hover { background: #e0e0e0; }

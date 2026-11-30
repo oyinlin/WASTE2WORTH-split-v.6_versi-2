@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <script>(function(){try{var t=localStorage.getItem('w2w_tema');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <meta name="description" content="Waste2Worth: bank sampah digital Kota Medan. Ubah sampah jadi uang dengan penjemputan gratis ke rumah.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengguna & Data - Waste2Worth</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="../gambar/favicon.svg">
+  <meta name="theme-color" content="#2e7d32">
+  <link rel="stylesheet" href="../css/v4.css">
+  <link rel="stylesheet" href="../css/v5.css">
+  <link rel="stylesheet" href="../css/v6.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../gambar/ikon/apple-touch-icon.png">
+</head>
+<body class="dashboard-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="../index.html" class="sidebar-logo">
+        <div class="nav-logo-icon"><i class="fas fa-recycle"></i></div>
+        <div class="nav-logo-text">Waste<strong>2</strong>Worth</div>
+      </a>
+      <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-link logout-btn" onclick="logoutUser()">
+        <i class="fas fa-sign-out-alt"></i><span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="topbar-toggle" id="topbarToggle"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title">
+        <h1>Pengguna & Data</h1>
+        <p>Kelola akun pengguna serta cadangan data</p>
+      </div>
+      <div class="topbar-user">
+        <div class="user-info">
+          <span class="user-name" id="userName">-</span>
+          <span class="user-role" id="userRoleLabel">-</span>
+        </div>
+        <div class="user-avatar" id="userAvatar">U</div>
+      </div>
+    </header>
+
+    <section class="stats-grid" style="margin-bottom:24px;">
+      <div class="stat-card"><div class="stat-icon icon-blue"><i class="fas fa-users"></i></div>
+        <div class="stat-info"><span class="stat-label">Total Pengguna</span><h3 class="stat-value" id="sTotal">0</h3></div></div>
+      <div class="stat-card"><div class="stat-icon icon-green"><i class="fas fa-user"></i></div>
+        <div class="stat-info"><span class="stat-label">Pelanggan</span><h3 class="stat-value" id="sPelanggan">0</h3></div></div>
+      <div class="stat-card"><div class="stat-icon icon-orange"><i class="fas fa-truck"></i></div>
+        <div class="stat-info"><span class="stat-label">Supir</span><h3 class="stat-value" id="sSupir">0</h3></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#ffebee;color:#f44336;"><i class="fas fa-user-slash"></i></div>
+        <div class="stat-info"><span class="stat-label">Nonaktif</span><h3 class="stat-value" id="sNonaktif">0</h3></div></div>
+    </section>
+
+    <section class="profil-card" style="margin-bottom:24px;">
+      <div class="tabel-head">
+        <h3><i class="fas fa-users-cog"></i> Daftar Pengguna</h3>
+        <div class="tabel-tools">
+          <button type="button" class="btn btn-primary btn-sm" id="btnTambahSupir"><i class="fas fa-user-plus"></i> Tambah Supir</button>
+          <input type="search" id="cariUser" class="form-control" placeholder="Cari nama atau email..." aria-label="Cari pengguna">
+          <select id="filterRole" class="form-control" aria-label="Filter peran">
+            <option value="">Semua peran</option><option value="pelanggan">Pelanggan</option>
+            <option value="supir">Supir</option><option value="admin">Admin</option>
+          </select>
+        </div>
+      </div>
+      <div class="tabel-scroll">
+        <table class="tabel-user">
+          <thead><tr><th>Pengguna</th><th>Peran</th><th>Telepon</th><th>Terdaftar</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="bodyUser"></tbody>
+        </table>
+      </div>
+      <div class="chart-empty" id="kosongUser" style="display:none;">Tidak ada pengguna yang cocok</div>
+    </section>
+
+    <section class="profil-card">
+      <h3><i class="fas fa-database"></i> Cadangkan & Pulihkan Data</h3>
+      <p class="data-note">Data situs ini tersimpan di browser. Unduh cadangan untuk memindahkannya ke browser/perangkat lain
+        atau sebagai arsip. File berisi data pengguna (password tersimpan dalam bentuk hash), jadi simpan dengan aman. Foto dan video ulasan tersimpan terpisah di browser dan tidak ikut cadangan.</p>
+      <div class="data-actions">
+        <button type="button" class="btn btn-primary" id="btnBackup"><i class="fas fa-download"></i> Unduh Cadangan (JSON)</button>
+        <label class="btn btn-outline" for="fileRestore"><i class="fas fa-upload"></i> Pulihkan dari File</label>
+        <input type="file" id="fileRestore" accept="application/json,.json" hidden>
+      </div>
+      <span class="error-message" id="error-restore"></span>
+    </section>
+  </main>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/v4-effects.js"></script>
+  <script src="../js/pwa.js"></script>
+  <script src="../js/tema.js"></script>
+  <script src="../js/reader.js"></script>
+  <script src="../js/shell.js"></script>
+  <script src="../js/notif.js"></script>
+  <script src="../js/admin-pengguna.js"></script>
+</body>
+</html>

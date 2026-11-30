@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <script>(function(){try{var t=localStorage.getItem('w2w_tema');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <meta name="description" content="Waste2Worth: bank sampah digital Kota Medan. Ubah sampah jadi uang dengan penjemputan gratis ke rumah.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Saya - Waste2Worth</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="../gambar/favicon.svg">
+  <meta name="theme-color" content="#2e7d32">
+  <link rel="stylesheet" href="../css/v4.css">
+  <link rel="stylesheet" href="../css/v5.css">
+  <link rel="stylesheet" href="../css/v6.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../gambar/ikon/apple-touch-icon.png">
+</head>
+<body class="dashboard-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="../index.html" class="sidebar-logo">
+        <div class="nav-logo-icon"><i class="fas fa-recycle"></i></div>
+        <div class="nav-logo-text">Waste<strong>2</strong>Worth</div>
+      </a>
+      <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-link logout-btn" onclick="logoutUser()">
+        <i class="fas fa-sign-out-alt"></i><span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="topbar-toggle" id="topbarToggle"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title">
+        <h1>Profil Saya</h1>
+        <p>Kelola data diri dan keamanan akunmu</p>
+      </div>
+      <div class="topbar-user">
+        <div class="user-info">
+          <span class="user-name" id="userName">-</span>
+          <span class="user-role" id="userRoleLabel">-</span>
+        </div>
+        <div class="user-avatar" id="userAvatar">U</div>
+      </div>
+    </header>
+
+    <section class="profil-grid">
+      <div class="profil-card profil-hero">
+        <div class="profil-foto-wrap">
+          <div class="profil-avatar" id="profilAvatar">U</div>
+          <label class="profil-foto-ubah" for="inputFoto" title="Ganti foto" aria-label="Ganti foto profil"><i class="fas fa-camera"></i></label>
+          <input type="file" id="inputFoto" accept="image/jpeg,image/png,image/webp" hidden>
+        </div>
+        <button type="button" class="profil-foto-hapus" id="btnHapusFoto" style="display:none;"><i class="fas fa-trash"></i> Hapus foto</button>
+        <span class="error-message" id="error-foto" style="color:#ffcdd2;"></span>
+        <h2 id="profilNama">-</h2>
+        <span class="profil-role" id="profilRole">-</span>
+        <ul class="profil-meta">
+          <li><i class="fas fa-envelope"></i><span id="profilEmail">-</span></li>
+          <li><i class="fas fa-calendar-check"></i><span id="profilDaftar">-</span></li>
+          <li id="profilSaldoWrap" style="display:none;"><i class="fas fa-leaf"></i><span id="profilPoin">-</span></li>
+        </ul>
+      </div>
+
+      <div class="profil-col">
+        <form class="profil-card" id="formProfil" novalidate>
+          <h3><i class="fas fa-user-edit"></i> Data Diri</h3>
+          <div class="form-group">
+            <label for="pNama">Nama lengkap</label>
+            <input type="text" id="pNama" class="form-control" maxlength="60" autocomplete="name">
+            <span class="error-message" id="error-pNama"></span>
+          </div>
+          <div class="form-group">
+            <label for="pEmail">Email</label>
+            <input type="email" id="pEmail" class="form-control" autocomplete="email">
+            <span class="error-message" id="error-pEmail"></span>
+          </div>
+          <div class="form-group" id="grupEmailPass" style="display:none;">
+            <label for="pEmailPass">Password saat ini <small>(diperlukan untuk mengganti email)</small></label>
+            <input type="password" id="pEmailPass" class="form-control" autocomplete="current-password">
+            <span class="error-message" id="error-pEmailPass"></span>
+          </div>
+          <div class="form-group">
+            <label for="pTelepon">Nomor HP</label>
+            <input type="tel" id="pTelepon" class="form-control" placeholder="08xx-xxxx-xxxx" autocomplete="tel">
+            <span class="error-message" id="error-pTelepon"></span>
+          </div>
+          <div class="form-group">
+            <label for="pAlamat">Alamat</label>
+            <textarea id="pAlamat" class="form-control" rows="2" maxlength="200" autocomplete="street-address"></textarea>
+            <span class="error-message" id="error-pAlamat"></span>
+          </div>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan Perubahan</button>
+        </form>
+
+        <form class="profil-card" id="formPassword" novalidate>
+          <h3><i class="fas fa-lock"></i> Ganti Password</h3>
+          <div class="form-group">
+            <label for="pLama">Password saat ini</label>
+            <input type="password" id="pLama" class="form-control" autocomplete="current-password">
+            <span class="error-message" id="error-pLama"></span>
+          </div>
+          <div class="form-group">
+            <label for="pBaru">Password baru</label>
+            <input type="password" id="pBaru" class="form-control" placeholder="Minimal 6 karakter" autocomplete="new-password">
+            <span class="error-message" id="error-pBaru"></span>
+          </div>
+          <div class="form-group">
+            <label for="pKonf">Ulangi password baru</label>
+            <input type="password" id="pKonf" class="form-control" autocomplete="new-password">
+            <span class="error-message" id="error-pKonf"></span>
+          </div>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-key"></i> Ganti Password</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/v4-effects.js"></script>
+  <script src="../js/pwa.js"></script>
+  <script src="../js/tema.js"></script>
+  <script src="../js/shell.js"></script>
+  <script src="../js/notif.js"></script>
+  <script src="../js/profil.js"></script>
+</body>
+</html>

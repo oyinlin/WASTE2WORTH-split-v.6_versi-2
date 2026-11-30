@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <script>(function(){try{var t=localStorage.getItem('w2w_tema');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <meta name="description" content="Waste2Worth: bank sampah digital Kota Medan. Ubah sampah jadi uang dengan penjemputan gratis ke rumah.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Transaksi - Waste2Worth</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/detail-transaksi.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/nav.css">
+  <link rel="icon" type="image/svg+xml" href="../gambar/favicon.svg">
+  <meta name="theme-color" content="#2e7d32">
+  <link rel="stylesheet" href="../css/v4.css">
+  <link rel="stylesheet" href="../css/v5.css">
+  <link rel="stylesheet" href="../css/v6.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="stylesheet" href="../css/wasti.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../gambar/ikon/apple-touch-icon.png">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo">
+        <div class="nav-logo-icon"><i class="fas fa-recycle"></i></div>
+        <div class="nav-logo-text">Waste<strong>2</strong>Worth</div>
+      </a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="../index.html" class="nav-link">Beranda</a></li>
+        <li><a href="layanan.html" class="nav-link">Layanan</a></li>
+        <li><a href="kalkulator.html" class="nav-link">Kalkulator</a></li>
+        <li><a href="edukasi.html" class="nav-link">Edukasi</a></li>
+        <li><a href="katalog.html" class="nav-link">Katalog</a></li>
+        <li><a href="berita.html" class="nav-link">Berita</a></li>
+        <li><a href="riwayat.html" class="nav-link active" aria-current="page">Riwayat</a></li>
+        <li><a href="form-penjemputan.html" class="nav-link">Ajukan Penjemputan</a></li>
+      </ul>
+      <div class="nav-actions" id="navActions">
+        <a href="login.html" class="btn btn-outline">Masuk</a>
+        <a href="register.html" class="btn btn-primary">Daftar</a>
+      </div>
+      <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <section class="detail-header">
+    <div class="container">
+      <a href="riwayat.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Kembali ke Riwayat
+      </a>
+      <div class="header-content">
+        <div class="header-left">
+          <div class="header-badge"><i class="fas fa-receipt"></i> Detail Transaksi</div>
+          <h1 id="trxId">TRX-XXXXXXXX</h1>
+          <p id="trxTanggal">Tanggal: -</p>
+        </div>
+        <div class="header-right">
+          <span class="status-badge" id="statusBadge">
+            <i class="fas fa-clock"></i> Memuat...
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-section">
+    <div class="container">
+      
+      <div id="loadingState" class="loading-state">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Memuat detail transaksi...</p>
+      </div>
+
+      <div id="notFoundState" class="not-found" style="display:none;">
+        <i class="fas fa-search"></i>
+        <h3>Transaksi Tidak Ditemukan</h3>
+        <p>Transaksi dengan ID tersebut tidak ada di akun kamu.</p>
+        <a href="riwayat.html" class="btn btn-primary">
+          <i class="fas fa-arrow-left"></i> Kembali ke Riwayat
+        </a>
+      </div>
+
+      <div id="contentState" class="content-wrapper" style="display:none;">
+        <div class="detail-grid">
+
+          <div class="detail-main">
+
+            <div class="card">
+              <h2><i class="fas fa-user"></i> Info Pelanggan</h2>
+              <div class="info-list">
+                <div class="info-row">
+                  <span class="info-label"><i class="fas fa-user"></i> Nama</span>
+                  <span class="info-value" id="infoNama">-</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label"><i class="fas fa-phone"></i> Telepon</span>
+                  <span class="info-value" id="infoTelepon">-</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label"><i class="fas fa-map-marker-alt"></i> Kecamatan</span>
+                  <span class="info-value" id="infoKecamatan">-</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label"><i class="fas fa-home"></i> Alamat</span>
+                  <span class="info-value" id="infoAlamat">-</span>
+                </div>
+                <div class="info-row" id="rowCatatan" style="display:none;">
+                  <span class="info-label"><i class="fas fa-sticky-note"></i> Catatan</span>
+                  <span class="info-value" id="infoCatatan">-</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2><i class="fas fa-calendar-alt"></i> Jadwal Penjemputan</h2>
+              <div class="info-list">
+                <div class="info-row">
+                  <span class="info-label"><i class="fas fa-calendar"></i> Tanggal</span>
+                  <span class="info-value" id="infoTanggalJemput">-</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label"><i class="fas fa-clock"></i> Jam</span>
+                  <span class="info-value" id="infoJamJemput">-</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2><i class="fas fa-box"></i> Daftar Sampah</h2>
+              <table class="tabel-detail">
+                <thead>
+                  <tr>
+                    <th>Jenis</th>
+                    <th>Berat</th>
+                    <th>Harga/kg</th>
+                    <th>Subtotal</th>
+                  </tr>
+                </thead>
+                <tbody id="bodyDetailSampah"></tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="3"><strong>Total Estimasi</strong></td>
+                    <td><strong id="totalEstimasi">Rp 0</strong></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <div class="card payment-card" id="paymentCard">
+              <h2><i class="fas fa-money-bill-wave"></i> Pembayaran</h2>
+              <div class="payment-info">
+                <div class="payment-row">
+                  <span>Total Nilai</span>
+                  <strong id="totalBayar">Rp 0</strong>
+                </div>
+                <div class="payment-row">
+                  <span>Status</span>
+                  <span class="payment-status" id="statusBayar">
+                    <i class="fas fa-hourglass-half"></i> Belum Dibayar
+                  </span>
+                </div>
+              </div>
+
+              <!-- TOMBOL TARIK DANA (Muncul kalau sudah dibayar) -->
+              <div id="konfirmasiDanaBox" style="display:none;">
+                <div class="alert-info" style="background:#e8f5e9;color:#2e7d32;display:flex;align-items:flex-start;gap:10px;padding:14px 16px;border-radius:8px;font-size:13px;line-height:1.5;margin-bottom:16px;">
+                  <i class="fas fa-check-circle" style="margin-top:2px;flex-shrink:0;font-size:16px;"></i>
+                  <span><strong>Dana sudah masuk ke saldo kamu!</strong><br>Silakan tarik ke rekening bank atau e-wallet.</span>
+                </div>
+                <a href="tarik-dana.html" class="btn btn-success btn-block btn-lg" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#4caf50;color:#fff;padding:14px 24px;border-radius:8px;font-weight:600;width:100%;box-sizing:border-box;">
+                  <i class="fas fa-wallet"></i> Tarik Dana Sekarang
+                </a>
+              </div>
+
+              <button type="button" class="btn-struk" id="btnStruk"><i class="fas fa-print"></i> Cetak / Simpan Struk (PDF)</button>
+
+              <!-- ULASAN LAYANAN (v6: bintang + komentar + foto/video, ditinjau admin) -->
+              <div id="ulasanBox" class="ulasan-box" style="display:none;">
+                <h4><i class="fas fa-star"></i> Beri Ulasan Layanan</h4>
+                <p class="ulasan-sub">Ceritakan pengalamanmu. Ulasan ditinjau admin sebelum tampil di beranda, dan ulasan yang disetujui memberi <strong>+25 Poin Hijau</strong>.</p>
+                <div class="ulasan-bintang" id="ulasanBintang" role="radiogroup" aria-label="Penilaian">
+                  <button type="button" data-n="1" aria-label="1 bintang"><i class="fas fa-star"></i></button>
+                  <button type="button" data-n="2" aria-label="2 bintang"><i class="fas fa-star"></i></button>
+                  <button type="button" data-n="3" aria-label="3 bintang"><i class="fas fa-star"></i></button>
+                  <button type="button" data-n="4" aria-label="4 bintang"><i class="fas fa-star"></i></button>
+                  <button type="button" data-n="5" aria-label="5 bintang"><i class="fas fa-star"></i></button>
+                </div>
+                <textarea id="ulasanKomentar" rows="3" maxlength="300" placeholder="Tulis komentar (opsional)"></textarea>
+                <div class="ulasan-media" id="ulasanMedia"></div>
+                <div class="ulasan-media-aksi" id="ulasanMediaAksi">
+                  <label class="btn btn-outline btn-sm" for="ulasanFile"><i class="fas fa-camera"></i> Tambah foto / video</label>
+                  <input type="file" id="ulasanFile" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" multiple hidden>
+                  <small>Maks. 3 foto (5 MB) dan 1 video (20 MB)</small>
+                </div>
+                <span class="error-message" id="error-ulasan"></span>
+                <button type="button" id="btnKirimUlasan" class="btn btn-primary btn-block"><i class="fas fa-paper-plane"></i> Kirim Ulasan</button>
+                <div id="ulasanTerkirim" class="ulasan-terkirim" style="display:none;"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="detail-sidebar">
+            <div class="card timeline-card">
+              <h2><i class="fas fa-stream"></i> Status Transaksi</h2>
+              <div class="timeline" id="timeline"></div>
+            </div>
+
+            <div class="card">
+              <h2><i class="fas fa-headset"></i> Bantuan</h2>
+              <p style="font-size:13px;color:#616161;margin-bottom:12px;">
+                Ada kendala dengan transaksi ini?
+              </p>
+              <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>+62 812-3456-7890</span>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>info@waste2worth.id</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Waste2Worth. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/v4-effects.js"></script>
+  <script src="../js/pwa.js"></script>
+  <script src="../js/tema.js"></script>
+  <script src="../js/wasti.js"></script>
+  <script src="../js/media.js"></script>
+  <script src="../js/ulasan.js"></script>
+  <script src="../js/reader.js"></script>
+  <script src="../js/detail-transaksi.js"></script>
+</body>
+</html>

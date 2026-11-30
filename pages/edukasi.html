@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <script>(function(){try{var t=localStorage.getItem('w2w_tema');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <meta name="description" content="Waste2Worth: bank sampah digital Kota Medan. Ubah sampah jadi uang dengan penjemputan gratis ke rumah.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edukasi - Waste2Worth</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/edukasi.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/nav.css">
+  <link rel="icon" type="image/svg+xml" href="../gambar/favicon.svg">
+  <meta name="theme-color" content="#2e7d32">
+  <link rel="stylesheet" href="../css/v4.css">
+  <link rel="stylesheet" href="../css/v5.css">
+  <link rel="stylesheet" href="../css/v6.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="stylesheet" href="../css/wasti.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../gambar/ikon/apple-touch-icon.png">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo">
+        <div class="nav-logo-icon">
+          <i class="fas fa-recycle"></i>
+        </div>
+        <div class="nav-logo-text">Waste<strong>2</strong>Worth</div>
+      </a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="../index.html" class="nav-link">Beranda</a></li>
+        <li><a href="layanan.html" class="nav-link">Layanan</a></li>
+        <li><a href="kalkulator.html" class="nav-link">Kalkulator</a></li>
+        <li><a href="edukasi.html" class="nav-link active" aria-current="page">Edukasi</a></li>
+        <li><a href="katalog.html" class="nav-link">Katalog</a></li>
+        <li><a href="berita.html" class="nav-link">Berita</a></li>
+        <li><a href="riwayat.html" class="nav-link">Riwayat</a></li>
+        <li><a href="form-penjemputan.html" class="nav-link">Ajukan Penjemputan</a></li>
+      </ul>
+      <div class="nav-actions" id="navActions">
+        <a href="login.html" class="btn btn-outline">Masuk</a>
+        <a href="register.html" class="btn btn-primary">Daftar</a>
+      </div>
+      <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <section class="edukasi-header">
+    <div class="container">
+      <div class="header-badge"><i class="fas fa-graduation-cap"></i> Edukasi & Tutorial</div>
+      <h1>Belajar Daur Ulang Sampah</h1>
+      <p>Video tutorial dan artikel edukasi untuk kamu yang peduli lingkungan</p>
+    </div>
+  </section>
+
+  <!-- TAB NAVIGATION -->
+  <section class="edukasi-section">
+    <div class="container">
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="video">
+          <i class="fas fa-play-circle"></i> Video Tutorial
+        </button>
+        <button class="tab-btn" data-tab="artikel">
+          <i class="fas fa-file-alt"></i> Artikel
+        </button>
+      </div>
+
+      <!-- TAB VIDEO -->
+      <div class="tab-content active" id="tab-video">
+        <div class="video-grid">
+          
+          <div class="video-card">
+            <div class="video-thumb">
+              <video 
+                src="../video/kelola-kertas.mp4" 
+                controls 
+                preload="metadata"
+              >
+                Browser tidak mendukung video.
+              </video>
+            </div>
+            <div class="video-info">
+              <span class="video-badge"><i class="fas fa-play"></i> Video</span>
+              <h3>Cara Mengelola Kertas</h3>
+              <p>Pelajari cara memilah dan mendaur ulang kertas dengan benar.</p>
+              <div class="video-meta">
+                <span><i class="fas fa-clock"></i> 3 menit</span>
+                <span><i class="fas fa-eye"></i> 1.234 views</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-thumb">
+              <video 
+                src="../video/kelola-plastik.mp4" 
+                controls 
+                preload="metadata"
+              >
+                Browser tidak mendukung video.
+              </video>
+            </div>
+            <div class="video-info">
+              <span class="video-badge"><i class="fas fa-play"></i> Video</span>
+              <h3>Cara Mengelola Plastik</h3>
+              <p>Pelajari cara memilah dan mendaur ulang plastik dengan benar.</p>
+              <div class="video-meta">
+                <span><i class="fas fa-clock"></i> 4 menit</span>
+                <span><i class="fas fa-eye"></i> 2.567 views</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-thumb">
+              <video 
+                src="../video/kelola-sampah-rumah-tangga.mp4" 
+                controls 
+                preload="metadata"
+              >
+                Browser tidak mendukung video.
+              </video>
+            </div>
+            <div class="video-info">
+              <span class="video-badge"><i class="fas fa-play"></i> Video</span>
+              <h3>Kelola Sampah Rumah Tangga</h3>
+              <p>Tips mengelola sampah rumah tangga sehari-hari.</p>
+              <div class="video-meta">
+                <span><i class="fas fa-clock"></i> 5 menit</span>
+                <span><i class="fas fa-eye"></i> 3.890 views</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TAB ARTIKEL -->
+      <div class="tab-content" id="tab-artikel">
+        <div class="artikel-grid" id="artikelGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-edukasi">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-content">
+          <h2>Siap Mulai Aksi Nyata?</h2>
+          <p>Setelah belajar, sekarang saatnya action! Hitung nilai sampahmu dan ajukan penjemputan.</p>
+        </div>
+        <div class="cta-buttons">
+          <a href="kalkulator.html" class="btn btn-white">
+            <i class="fas fa-calculator"></i> Hitung Sampah
+          </a>
+          <a href="form-penjemputan.html" class="btn btn-outline-white">
+            <i class="fas fa-truck"></i> Ajukan Penjemputan
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Waste2Worth. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/v4-effects.js"></script>
+  <script src="../js/pwa.js"></script>
+  <script src="../js/tema.js"></script>
+  <script src="../js/wasti.js"></script>
+  <script src="../js/reader.js"></script>
+  <script src="../js/edukasi.js"></script>
+</body>
+</html>

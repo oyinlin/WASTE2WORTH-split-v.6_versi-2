@@ -1,0 +1,432 @@
+/* ============================================
+   LAYANAN CSS
+   ============================================ */
+
+.layanan-header {
+  padding: 130px 0 60px;
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  text-align: center;
+}
+
+.layanan-header .header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  background: var(--white);
+  color: var(--primary);
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+
+.layanan-header h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 12px;
+}
+
+.layanan-header p {
+  font-size: 16px;
+  color: var(--gray-700);
+}
+
+/* ========== TAB ========== */
+.tab-section {
+  padding: 40px 0 60px;
+  background: var(--gray-100);
+}
+
+.tab-nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  background: var(--white);
+  padding: 8px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 14px 20px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-700);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tab-btn:hover {
+  color: var(--primary);
+  background: var(--primary-bg);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ========== PETA WRAPPER ========== */
+.peta-wrapper {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 20px;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  height: 600px;
+  min-height: 600px;
+}
+
+.peta-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+  height: 100%;
+}
+
+.peta-search {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.peta-search i {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-500);
+  font-size: 14px;
+}
+
+.peta-search input {
+  width: 100%;
+  padding: 12px 16px 12px 42px;
+  border: 2px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.peta-search input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.1);
+}
+
+.peta-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 8px;
+}
+
+.peta-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.peta-list::-webkit-scrollbar-thumb {
+  background: var(--gray-300);
+  border-radius: 3px;
+}
+
+.peta-item {
+  padding: 16px;
+  border: 2px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.peta-item:hover {
+  border-color: var(--primary);
+  background: var(--primary-bg);
+}
+
+.peta-item.active {
+  border-color: var(--primary);
+  background: var(--primary-bg);
+}
+
+.peta-item h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.peta-item h3 i {
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.peta-item p {
+  font-size: 13px;
+  color: var(--gray-700);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.4;
+}
+
+.peta-item p i {
+  color: var(--gray-500);
+  margin-top: 4px;
+  font-size: 12px;
+  flex-shrink: 0;
+  width: 14px;
+}
+
+/* ========== PETA MAP (IFRAME GOOGLE MAPS) ========== */
+.peta-map {
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #e8f5e9;
+  position: relative;
+}
+
+.peta-map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+  border: 0;
+  display: block;
+  border-radius: var(--radius);
+}
+
+.peta-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 14px 20px;
+  background: var(--primary-bg);
+  border-radius: var(--radius);
+  font-size: 13px;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.peta-info i {
+  font-size: 16px;
+}
+
+/* ========== KATALOG ========== */
+.katalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.produk-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.produk-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.produk-image {
+  height: 200px;
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  color: var(--primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.produk-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 12px;
+  background: var(--accent);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 50px;
+  text-transform: uppercase;
+}
+
+.produk-content {
+  padding: 20px;
+}
+
+.produk-content h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.produk-desc {
+  font-size: 13px;
+  color: var(--gray-700);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.produk-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--gray-300);
+}
+
+.produk-harga {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.produk-toko {
+  font-size: 12px;
+  color: var(--gray-500);
+}
+
+/* ========== CTA ========== */
+.cta-kalkulator {
+  padding: 60px 0;
+  background: var(--white);
+}
+
+.cta-card {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  padding: 40px 50px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-card::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-content h2 {
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.cta-content p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.9);
+}
+
+.cta-card .btn {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 992px) {
+  .peta-wrapper {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: auto;
+  }
+  
+  .peta-sidebar {
+    max-height: 300px;
+  }
+  
+  .peta-map,
+  .peta-map iframe {
+    height: 400px;
+    min-height: 400px;
+  }
+  
+  .cta-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .layanan-header {
+    padding: 110px 0 40px;
+  }
+  
+  .tab-nav {
+    flex-direction: column;
+  }
+  
+  .peta-map,
+  .peta-map iframe {
+    height: 300px;
+    min-height: 300px;
+  }
+  
+  .katalog-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .cta-content h2 {
+    font-size: 20px;
+  }
+}

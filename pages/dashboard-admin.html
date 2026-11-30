@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <script>(function(){try{var t=localStorage.getItem('w2w_tema');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <meta name="description" content="Waste2Worth: bank sampah digital Kota Medan. Ubah sampah jadi uang dengan penjemputan gratis ke rumah.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - Waste2Worth</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="../gambar/favicon.svg">
+  <meta name="theme-color" content="#2e7d32">
+  <link rel="stylesheet" href="../css/v4.css">
+  <link rel="stylesheet" href="../css/v5.css">
+  <link rel="stylesheet" href="../css/v6.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../gambar/ikon/apple-touch-icon.png">
+</head>
+<body class="dashboard-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="../index.html" class="sidebar-logo">
+        <div class="nav-logo-icon"><i class="fas fa-recycle"></i></div>
+        <div class="nav-logo-text">Waste<strong>2</strong>Worth</div>
+      </a>
+      <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="dashboard-admin.html" class="sidebar-link active">
+        <i class="fas fa-home"></i><span>Dashboard</span>
+      </a>
+      <a href="admin-verifikasi.html" class="sidebar-link">
+        <i class="fas fa-clipboard-check"></i><span>Verifikasi Transaksi</span>
+      </a>
+      <a href="admin-pembayaran.html" class="sidebar-link">
+        <i class="fas fa-money-bill-wave"></i><span>Konfirmasi Pembayaran</span>
+      </a>
+      <a href="admin-penarikan.html" class="sidebar-link">
+        <i class="fas fa-hand-holding-usd"></i><span>Riwayat Penarikan</span>
+      </a>
+      <a href="admin-harga.html" class="sidebar-link">
+        <i class="fas fa-tags"></i><span>Kelola Harga</span>
+      </a>
+      <a href="admin-mitra.html" class="sidebar-link">
+        <i class="fas fa-handshake"></i><span>Kelola Mitra</span>
+      </a>
+      <a href="admin-konten.html" class="sidebar-link">
+        <i class="fas fa-file-alt"></i><span>Kelola Konten</span>
+      </a>
+          <a href="admin-ulasan.html" class="sidebar-link"><i class="fas fa-star"></i><span>Ulasan Pelanggan</span></a>
+      <a href="admin-pengguna.html" class="sidebar-link"><i class="fas fa-users-cog"></i><span>Pengguna &amp; Data</span></a>
+      <a href="profil.html" class="sidebar-link"><i class="fas fa-user-circle"></i><span>Profil Saya</span></a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="sidebar-link logout-btn" onclick="logoutUser()">
+        <i class="fas fa-sign-out-alt"></i><span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="topbar-toggle" id="topbarToggle"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title">
+        <h1>Dashboard Admin</h1>
+        <p id="tanggalHariIni"></p>
+      </div>
+      <div class="topbar-user">
+        <div class="user-info">
+          <span class="user-name" id="userName">Admin</span>
+          <span class="user-role">Admin</span>
+        </div>
+        <div class="user-avatar" id="userAvatar">A</div>
+      </div>
+    </header>
+
+    <section class="welcome-banner">
+      <div class="welcome-content">
+        <h2>Halo, <span id="welcomeName">Admin</span>! 👋</h2>
+        <p>Kelola transaksi, harga, dan mitra bank sampah di sini.</p>
+        <div class="welcome-actions">
+          <a href="admin-verifikasi.html" class="btn btn-white">
+            <i class="fas fa-clipboard-check"></i> Verifikasi
+          </a>
+          <a href="admin-harga.html" class="btn btn-outline-white">
+            <i class="fas fa-tags"></i> Kelola Harga
+          </a>
+        </div>
+      </div>
+      <div class="welcome-illustration">
+        <i class="fas fa-user-shield"></i>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon icon-orange"><i class="fas fa-hourglass-half"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">Menunggu Verifikasi</span>
+          <h3 class="stat-value" id="statPending">0</h3>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon icon-blue"><i class="fas fa-truck"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">Sedang Diproses</span>
+          <h3 class="stat-value" id="statProses">0</h3>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon icon-green"><i class="fas fa-check-circle"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">Selesai</span>
+          <h3 class="stat-value" id="statSelesai">0</h3>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon icon-purple"><i class="fas fa-users"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">Total User</span>
+          <h3 class="stat-value" id="statUser">0</h3>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-actions">
+      <h2 class="section-title">Menu Cepat</h2>
+      <div class="actions-grid">
+        <a href="admin-verifikasi.html" class="action-card">
+          <div class="action-icon icon-orange"><i class="fas fa-clipboard-check"></i></div>
+          <h3>Verifikasi Transaksi</h3>
+          <p>Konfirmasi pengajuan penjemputan</p>
+        </a>
+        <a href="admin-pembayaran.html" class="action-card">
+          <div class="action-icon icon-green"><i class="fas fa-money-bill-wave"></i></div>
+          <h3>Konfirmasi Pembayaran</h3>
+          <p>Proses pembayaran ke pelanggan</p>
+        </a>
+        <a href="admin-penarikan.html" class="action-card">
+          <div class="action-icon icon-blue"><i class="fas fa-hand-holding-usd"></i></div>
+          <h3>Riwayat Penarikan</h3>
+          <p>Pantau pencairan dana</p>
+        </a>
+        <a href="admin-harga.html" class="action-card">
+          <div class="action-icon icon-purple"><i class="fas fa-tags"></i></div>
+          <h3>Kelola Harga Sampah</h3>
+          <p>Update harga per jenis</p>
+        </a>
+      </div>
+    </section>
+    <!-- ANALITIK (v4) -->
+    <section class="analitik-section" id="analitikSection">
+      <div class="analitik-head">
+        <h2 class="section-title" style="margin:0;">Analitik Transaksi</h2>
+        <button type="button" class="btn-csv" id="btnCsv"><i class="fas fa-file-csv"></i> Unduh Laporan CSV</button>
+      </div>
+      <div class="analitik-grid">
+        <div class="chart-card">
+          <h3>Pengajuan 7 Hari Terakhir</h3>
+          <p>Jumlah pengajuan penjemputan per hari</p>
+          <canvas id="chartTren" height="230" aria-label="Grafik pengajuan 7 hari terakhir" role="img"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Komposisi Status</h3>
+          <p>Posisi seluruh pengajuan saat ini</p>
+          <div class="donut-wrap">
+            <canvas id="chartStatus" width="180" height="180" aria-label="Grafik komposisi status" role="img"></canvas>
+            <div class="donut-legend" id="legendStatus"></div>
+          </div>
+        </div>
+        <div class="chart-card wide">
+          <h3>Estimasi Berat per Jenis Sampah</h3>
+          <p>Total kilogram dari seluruh pengajuan (tidak termasuk yang ditolak)</p>
+          <canvas id="chartJenis" height="220" aria-label="Grafik berat per jenis sampah" role="img"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANTRIAN VERIFIKASI (v.2: sebelumnya elemen ini tidak ada sehingga JS error) -->
+    <section class="riwayat-section" id="antrianVerifikasi">
+      <div class="section-header-flex">
+        <h2 class="section-title">Antrian Verifikasi</h2>
+        <a href="admin-verifikasi.html" class="lihat-semua">
+          Lihat Semua <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      <div class="riwayat-card">
+        <div id="emptyVerifikasi" class="empty-riwayat">
+          <i class="fas fa-clipboard-check"></i>
+          <p>Tidak ada pengajuan yang menunggu</p>
+          <span>Pengajuan baru dari pelanggan akan muncul di sini</span>
+        </div>
+        <div class="table-wrapper" id="tableWrapper" style="display:none;">
+          <table class="table-riwayat">
+            <thead>
+              <tr><th>ID</th><th>Pelanggan</th><th>Kecamatan</th><th>Estimasi</th><th>Status</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="bodyVerifikasi"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/v4-effects.js"></script>
+  <script src="../js/pwa.js"></script>
+  <script src="../js/tema.js"></script>
+  <script src="../js/notif.js"></script>
+  <script src="../js/dashboard-admin.js"></script>
+</body>
+</html>

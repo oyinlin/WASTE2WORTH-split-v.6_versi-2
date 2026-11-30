@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <script>(function(){try{var t=localStorage.getItem('w2w_tema');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <meta name="description" content="Waste2Worth: bank sampah digital Kota Medan. Ubah sampah jadi uang dengan penjemputan gratis ke rumah.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poin Hijau - Waste2Worth</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="../gambar/favicon.svg">
+  <meta name="theme-color" content="#2e7d32">
+  <link rel="stylesheet" href="../css/v4.css">
+  <link rel="stylesheet" href="../css/v5.css">
+  <link rel="stylesheet" href="../css/v6.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../gambar/ikon/apple-touch-icon.png">
+</head>
+<body class="dashboard-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="../index.html" class="sidebar-logo">
+        <div class="nav-logo-icon"><i class="fas fa-recycle"></i></div>
+        <div class="nav-logo-text">Waste<strong>2</strong>Worth</div>
+      </a>
+      <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-link logout-btn" onclick="logoutUser()">
+        <i class="fas fa-sign-out-alt"></i><span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="topbar-toggle" id="topbarToggle"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title">
+        <h1>Poin Hijau</h1>
+        <p>Kumpulkan poin dari setoran sampahmu dan tukarkan</p>
+      </div>
+      <div class="topbar-user">
+        <div class="user-info">
+          <span class="user-name" id="userName">-</span>
+          <span class="user-role" id="userRoleLabel">-</span>
+        </div>
+        <div class="user-avatar" id="userAvatar">U</div>
+      </div>
+    </header>
+
+    <section class="poin-ringkas">
+      <div class="poin-kartu poin-utama">
+        <small>Poin Hijau kamu</small>
+        <strong id="poinSaldo">0</strong>
+        <span id="poinDiperoleh">Total diperoleh 0 poin</span>
+      </div>
+      <div class="poin-kartu poin-level">
+        <div class="level-top"><div class="level-emoji" id="lvEmoji">🌱</div><div><small>Level</small><strong id="lvNama">Bibit</strong></div></div>
+        <div class="level-bar"><span id="lvBar"></span></div>
+        <p class="level-note" id="lvNote"></p>
+      </div>
+      <div class="poin-kartu poin-saldo">
+        <small>Saldo W2W</small>
+        <strong id="saldoW2W">Rp 0</strong>
+        <a href="tarik-dana.html" class="poin-link">Cairkan saldo <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </section>
+
+    <section class="profil-card poin-aturan">
+      <h3><i class="fas fa-circle-question"></i> Dari mana poin dihitung?</h3>
+      <div class="aturan-grid">
+        <div class="aturan-item"><div class="aturan-ikon"><i class="fas fa-weight-hanging"></i></div>
+          <h4>10 poin per kg</h4><p>Dihitung dari <strong>berat aktual</strong> hasil timbang supir yang sudah dikonfirmasi admin, untuk semua jenis sampah dalam satu pengajuan.</p></div>
+        <div class="aturan-item"><div class="aturan-ikon"><i class="fas fa-star"></i></div>
+          <h4>+25 poin per ulasan</h4><p>Setiap ulasan layanan yang <strong>disetujui admin</strong> memberi bonus 25 poin (maksimal satu ulasan per transaksi).</p></div>
+      </div>
+      <h4 class="syarat-judul">Syarat supaya poin masuk</h4>
+      <ul class="syarat-list">
+        <li><i class="fas fa-check"></i> Transaksi sudah <strong>dibayar</strong> (status Dibayar / Dana Diterima).</li>
+        <li><i class="fas fa-check"></i> Pengajuan yang <strong>ditolak</strong> atau belum dibayar belum menghasilkan poin.</li>
+        <li><i class="fas fa-check"></i> Poin dihitung dari berat timbangan aktual, bukan dari estimasi saat mengajukan.</li>
+        <li><i class="fas fa-check"></i> Level ditentukan dari total poin yang pernah diperoleh (tidak turun saat poin ditukar).</li>
+      </ul>
+    </section>
+
+    <section class="profil-card">
+      <h3><i class="fas fa-gift"></i> Tukar poin menjadi apa?</h3>
+      <div class="hadiah-grid" id="hadiahGrid"></div>
+      <p class="data-note" style="margin:14px 0 0;">Saldo hasil penukaran langsung masuk ke saldo W2W dan bisa dicairkan ke e-wallet atau m-banking. Penukaran tidak bisa dibatalkan.</p>
+    </section>
+
+    <section class="profil-card" style="margin-top:24px;">
+      <h3><i class="fas fa-clock-rotate-left"></i> Riwayat Poin</h3>
+      <div class="tabel-scroll">
+        <table class="tabel-user">
+          <thead><tr><th>Tanggal</th><th>Keterangan</th><th style="text-align:right;">Poin</th></tr></thead>
+          <tbody id="bodyPoin"></tbody>
+        </table>
+      </div>
+      <div class="chart-empty" id="kosongPoin" style="display:none;">Belum ada riwayat poin. Setor sampah pertamamu untuk mulai mengumpulkan poin.</div>
+    </section>
+  </main>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/v4-effects.js"></script>
+  <script src="../js/pwa.js"></script>
+  <script src="../js/tema.js"></script>
+  <script src="../js/reader.js"></script>
+  <script src="../js/shell.js"></script>
+  <script src="../js/notif.js"></script>
+  <script src="../js/poin.js"></script>
+</body>
+</html>

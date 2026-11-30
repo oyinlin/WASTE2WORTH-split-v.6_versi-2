@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <script>(function(){try{var t=localStorage.getItem('w2w_tema');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <meta name="description" content="Waste2Worth: bank sampah digital Kota Medan. Ubah sampah jadi uang dengan penjemputan gratis ke rumah.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Penarikan - Waste2Worth</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="../gambar/favicon.svg">
+  <meta name="theme-color" content="#2e7d32">
+  <link rel="stylesheet" href="../css/v4.css">
+  <link rel="stylesheet" href="../css/v5.css">
+  <link rel="stylesheet" href="../css/v6.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../gambar/ikon/apple-touch-icon.png">
+</head>
+<body class="dashboard-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="../index.html" class="sidebar-logo">
+        <div class="nav-logo-icon"><i class="fas fa-recycle"></i></div>
+        <div class="nav-logo-text">Waste<strong>2</strong>Worth</div>
+      </a>
+      <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="dashboard-admin.html" class="sidebar-link">
+        <i class="fas fa-home"></i><span>Dashboard</span>
+      </a>
+      <a href="admin-verifikasi.html" class="sidebar-link">
+        <i class="fas fa-clipboard-check"></i><span>Verifikasi Transaksi</span>
+      </a>
+      <a href="admin-pembayaran.html" class="sidebar-link">
+        <i class="fas fa-money-bill-wave"></i><span>Konfirmasi Pembayaran</span>
+      </a>
+      <a href="admin-penarikan.html" class="sidebar-link active">
+        <i class="fas fa-hand-holding-usd"></i><span>Riwayat Penarikan</span>
+      </a>
+      <a href="admin-harga.html" class="sidebar-link">
+        <i class="fas fa-tags"></i><span>Kelola Harga</span>
+      </a>
+      <a href="admin-mitra.html" class="sidebar-link">
+        <i class="fas fa-handshake"></i><span>Kelola Mitra</span>
+      </a>
+      <a href="admin-konten.html" class="sidebar-link">
+        <i class="fas fa-file-alt"></i><span>Kelola Konten</span>
+      </a>
+          <a href="admin-ulasan.html" class="sidebar-link"><i class="fas fa-star"></i><span>Ulasan Pelanggan</span></a>
+      <a href="admin-pengguna.html" class="sidebar-link"><i class="fas fa-users-cog"></i><span>Pengguna &amp; Data</span></a>
+      <a href="profil.html" class="sidebar-link"><i class="fas fa-user-circle"></i><span>Profil Saya</span></a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="sidebar-link logout-btn" onclick="logoutUser()">
+        <i class="fas fa-sign-out-alt"></i><span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="topbar-toggle" id="topbarToggle"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title">
+        <h1>Riwayat Penarikan</h1>
+        <p>Pencairan dana pelanggan berjalan otomatis, tanpa konfirmasi admin</p>
+      </div>
+      <div class="topbar-user">
+        <div class="user-info">
+          <span class="user-name" id="userName">Admin</span>
+          <span class="user-role">Admin</span>
+        </div>
+        <div class="user-avatar" id="userAvatar">A</div>
+      </div>
+    </header>
+
+    <div class="info-banner-v6"><i class="fas fa-bolt"></i>
+      <span>Penarikan tidak perlu disetujui. Pelanggan memilih sendiri tujuan (e-wallet / m-banking) dan dana langsung berstatus <strong>Dana Sudah Cair</strong>. Halaman ini hanya untuk memantau.</span></div>
+
+    <section class="stats-grid" style="margin-bottom:24px;">
+      <div class="stat-card"><div class="stat-icon icon-green"><i class="fas fa-hand-holding-usd"></i></div>
+        <div class="stat-info"><span class="stat-label">Total Dicairkan</span><h3 class="stat-value" id="sTotal">Rp 0</h3></div></div>
+      <div class="stat-card"><div class="stat-icon icon-blue"><i class="fas fa-receipt"></i></div>
+        <div class="stat-info"><span class="stat-label">Jumlah Pencairan</span><h3 class="stat-value" id="sJumlah">0</h3></div></div>
+      <div class="stat-card"><div class="stat-icon icon-orange"><i class="fas fa-mobile-alt"></i></div>
+        <div class="stat-info"><span class="stat-label">Ke E-Wallet</span><h3 class="stat-value" id="sWallet">0</h3></div></div>
+      <div class="stat-card"><div class="stat-icon icon-purple"><i class="fas fa-university"></i></div>
+        <div class="stat-info"><span class="stat-label">Ke M-Banking</span><h3 class="stat-value" id="sBank">0</h3></div></div>
+    </section>
+
+    <section class="filter-bar" style="margin-bottom:18px;">
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="Wallet">E-Wallet</button>
+        <button class="filter-btn" data-filter="Bank">M-Banking</button>
+      </div>
+      <input type="search" id="cariTarik" class="form-control" placeholder="Cari ID atau nama pelanggan..." aria-label="Cari penarikan" style="max-width:280px;">
+    </section>
+
+    <div id="listPenarikan" class="admin-list"></div>
+    <div class="chart-empty" id="kosongTarik" style="display:none;">Belum ada pencairan dana.</div>
+  </main>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/v4-effects.js"></script>
+  <script src="../js/pwa.js"></script>
+  <script src="../js/tema.js"></script>
+  <script src="../js/notif.js"></script>
+  <script src="../js/admin-penarikan.js"></script>
+</body>
+</html>

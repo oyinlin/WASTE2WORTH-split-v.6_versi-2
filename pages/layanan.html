@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <script>(function(){try{var t=localStorage.getItem('w2w_tema');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <meta name="description" content="Waste2Worth: bank sampah digital Kota Medan. Ubah sampah jadi uang dengan penjemputan gratis ke rumah.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layanan - Waste2Worth</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/layanan.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/nav.css">
+  <link rel="icon" type="image/svg+xml" href="../gambar/favicon.svg">
+  <meta name="theme-color" content="#2e7d32">
+  <link rel="stylesheet" href="../css/v4.css">
+  <link rel="stylesheet" href="../css/v5.css">
+  <link rel="stylesheet" href="../css/v6.css">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="stylesheet" href="../css/wasti.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../gambar/ikon/apple-touch-icon.png">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo">
+        <div class="nav-logo-icon">
+          <i class="fas fa-recycle"></i>
+        </div>
+        <div class="nav-logo-text">Waste<strong>2</strong>Worth</div>
+      </a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="../index.html" class="nav-link">Beranda</a></li>
+        <li><a href="layanan.html" class="nav-link active" aria-current="page">Layanan</a></li>
+        <li><a href="kalkulator.html" class="nav-link">Kalkulator</a></li>
+        <li><a href="edukasi.html" class="nav-link">Edukasi</a></li>
+        <li><a href="katalog.html" class="nav-link">Katalog</a></li>
+        <li><a href="berita.html" class="nav-link">Berita</a></li>
+        <li><a href="riwayat.html" class="nav-link">Riwayat</a></li>
+        <li><a href="form-penjemputan.html" class="nav-link">Ajukan Penjemputan</a></li>
+      </ul>
+      <div class="nav-actions" id="navActions">
+        <a href="login.html" class="btn btn-outline">Masuk</a>
+        <a href="register.html" class="btn btn-primary">Daftar</a>
+      </div>
+      <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <section class="layanan-header">
+    <div class="container">
+      <div class="header-badge"><i class="fas fa-th-large"></i> Layanan Kami</div>
+      <h1>Semua yang Kamu Butuhkan</h1>
+      <p>Cari bank sampah, hitung nilai, dan lihat produk daur ulang dalam satu tempat</p>
+    </div>
+  </section>
+
+  <!-- TAB NAVIGATION -->
+  <section class="tab-section">
+    <div class="container">
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="peta">
+          <i class="fas fa-map-marked-alt"></i> Peta Bank Sampah
+        </button>
+        <button class="tab-btn" data-tab="katalog">
+          <i class="fas fa-shopping-bag"></i> Katalog Produk
+        </button>
+      </div>
+
+      <!-- TAB: PETA -->
+      <div class="tab-content active" id="tab-peta">
+        <div class="peta-wrapper">
+          <div class="peta-sidebar">
+            <div class="peta-search">
+              <i class="fas fa-search"></i>
+              <input 
+                type="text" 
+                id="searchLokasi" 
+                placeholder="Cari bank sampah atau kecamatan..."
+              >
+            </div>
+
+            <div class="peta-list" id="petaList"></div>
+          </div>
+
+          <div class="peta-map">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d254975.4!2d98.5!3d3.5952!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x303131cc0b3df6e1%3A0x6c1a1a1c1d1e1f1a!2sMedan%2C%20Kota%20Medan%2C%20Sumatera%20Utara!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+              width="100%" 
+              height="100%" 
+              style="border:0;" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+
+        <div class="peta-info">
+          <i class="fas fa-info-circle"></i>
+          <span>Klik pada daftar bank sampah di kiri untuk melihat detail lokasi. Peta menampilkan wilayah Medan.</span>
+        </div>
+      </div>
+
+      <!-- TAB: KATALOG -->
+      <div class="tab-content" id="tab-katalog">
+        <div class="katalog-grid" id="katalogGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA KE KALKULATOR -->
+  <section class="cta-kalkulator">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-content">
+          <h2>Mau Hitung Nilai Sampahmu?</h2>
+          <p>Gunakan kalkulator untuk estimasi nilai rupiah dari sampah yang akan kamu setor</p>
+        </div>
+        <a href="kalkulator.html" class="btn btn-white btn-lg">
+          <i class="fas fa-calculator"></i> Buka Kalkulator
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Waste2Worth. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/v4-effects.js"></script>
+  <script src="../js/pwa.js"></script>
+  <script src="../js/tema.js"></script>
+  <script src="../js/wasti.js"></script>
+  <script src="../js/layanan.js"></script>
+</body>
+</html>

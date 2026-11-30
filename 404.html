@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Halaman Tidak Ditemukan | Waste2Worth</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,sans-serif;color:#1a1a2e;
+      background:linear-gradient(135deg,#e8f5e9,#c8e6c9)}
+    .box{max-width:480px;text-align:center;background:#fff;border-radius:24px;padding:48px 32px;
+      box-shadow:0 24px 60px rgba(46,125,50,.2)}
+    .code{font-size:84px;font-weight:800;line-height:1;background:linear-gradient(135deg,#2e7d32,#66bb6a);
+      -webkit-background-clip:text;background-clip:text;color:transparent}
+    h1{font-size:22px;margin:14px 0 8px}
+    p{font-size:14px;color:#616161;line-height:1.6;margin-bottom:26px}
+    a{display:inline-block;padding:13px 28px;border-radius:12px;font-weight:600;font-size:15px;
+      color:#fff;text-decoration:none;background:linear-gradient(135deg,#2e7d32,#4caf50);
+      box-shadow:0 8px 20px rgba(46,125,50,.35);transition:transform .2s}
+    a:hover{transform:translateY(-2px)}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="code">404</div>
+    <h1>Halaman tidak ditemukan</h1>
+    <p>Alamat yang kamu buka tidak tersedia atau sudah dipindahkan. Yuk kembali ke beranda Waste2Worth.</p>
+    <a id="home" href="/">Kembali ke Beranda</a>
+  </div>
+  <script>
+    // Hitung alamat beranda: di GitHub Pages proyek, root-nya adalah /nama-repo/
+    (function () {
+      var base = '/';
+      if (location.hostname.slice(-10) === 'github.io') {
+        var first = location.pathname.split('/')[1];
+        if (first) base = '/' + first + '/';
+      }
+      document.getElementById('home').setAttribute('href', base);
+    })();
+  </script>
+</body>
+</html>

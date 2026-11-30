@@ -1,0 +1,22 @@
+{
+  "name": "Waste2Worth - Bank Sampah Digital Medan",
+  "short_name": "Waste2Worth",
+  "description": "Ubah sampahmu jadi uang. Ajukan penjemputan, pantau transaksi, dan tarik dana.",
+  "lang": "id",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#e8f5e9",
+  "theme_color": "#2e7d32",
+  "categories": ["utilities", "lifestyle"],
+  "icons": [
+    { "src": "gambar/ikon/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "gambar/ikon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "gambar/ikon/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Hitung Sampah", "url": "pages/kalkulator.html", "icons": [{ "src": "gambar/ikon/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ajukan Penjemputan", "url": "pages/form-penjemputan.html", "icons": [{ "src": "gambar/ikon/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
